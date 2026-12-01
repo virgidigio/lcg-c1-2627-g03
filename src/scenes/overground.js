@@ -1,4 +1,4 @@
-import { angelo, carica_angelo, crea_angelo, muovi_angelo } 
+import { angelo, carica_angelo, crea_angelo, muovi_angelo, ferma_angelo } 
 from "../angelo.js";
 import { carica_livello, crea_mappa, crea_terreno, crea_erba_deco, crea_camera }
 from "../livello.js";
@@ -12,6 +12,10 @@ import { carica_checkpoint, crea_checkpoint, collega_checkpoint }
 from "../checkpoint.js";
 import { carica_inventario, crea_inventario }
 from "../inventario.js";
+import { carica_animali, crea_animali }
+from "../animali.js";
+import { carica_dialoghi, crea_dialoghi, dialogo_aperto, aggiorna_dialoghi }
+from "../dialoghi.js";
 
 const X_TERRENO = [0, 0, 0, 2075, 2710, 2956, 3286, 3436, 3436, 4119, 4365, 5120, 6240, 7180, 7644, 7780, 0, 6034, 7339, 7943, 7943, 7955, 8067, 8202, 8203, 8311, 8445, 8599, 8718, 8874, 9290, 9316, 9382, 9382, 9445, 9964, 10013, 10489, 10637, 10807, 10807, 11637, 12099, 12231, 12964, 15397, 15561];
 const L_TERRENO = [16000, 2075, 2396, 246, 246, 330, 150, 929, 136, 246, 2974, 136, 1164, 763, 136, 163, 200, 136, 862, 255, 136, 763, 136, 136, 163, 566, 566, 855, 4992, 442, 1347, 442, 273, 1107, 566, 214, 442, 3256, 2916, 519, 1422, 592, 1347, 136, 442, 163, 439];
@@ -96,10 +100,10 @@ const CHECKPOINT = [
 ];
 
 const ANIMALI = [
-    [3979, 1099],
-    [6284, 571],
-    [8773, 2046],
-    [15099, 1517]
+    [4030, 1097],
+    [6366, 572],
+    [8847, 2044],
+    [15108, 1515]
 ];
 
 const TRAPPOLE = [
@@ -117,6 +121,7 @@ const ACQUA = [
 
 const X_RIVA = 2250;
 const Y_RIVA = 2069;
+
 const X_STAGNO = 2075;
 const Y_STAGNO = 2069;
 const L_STAGNO = 1211;
@@ -127,6 +132,7 @@ const Y_PARTENZA = 2069;
 
 let img_terreno;
 let img_stagno;
+let animali;
 
 function preload(s) {
     carica_angelo(s);
@@ -137,6 +143,8 @@ function preload(s) {
     carica_oggetti(s, OGGETTI);
     carica_checkpoint(s);
     carica_inventario(s, OGGETTI);
+    carica_animali(s);
+    carica_dialoghi(s);
 }
 
 function create(s) {
@@ -145,6 +153,7 @@ function create(s) {
     crea_acqua(s, ACQUA, X_RIVA, Y_RIVA);
     crea_terreno(s, img_terreno, X_TERRENO, L_TERRENO, ALZATE, SPESSORI);
     crea_checkpoint(s, CHECKPOINT, X_PARTENZA, Y_PARTENZA);
+    animali = crea_animali(s, ANIMALI);
     crea_angelo(s, X_PARTENZA, Y_PARTENZA);
     collega_checkpoint(s, angelo);
     crea_piattaforme(s, angelo, PIATTAFORME);
@@ -153,6 +162,7 @@ function create(s) {
     crea_camera(s);
     crea_testi_acqua(s);
     crea_inventario(s, OGGETTI);
+    crea_dialoghi(s, animali);
 }
 
 function crea_stagno(s) {
@@ -161,10 +171,16 @@ function crea_stagno(s) {
     stagno.geometry.scale_y = A_STAGNO / stagno.geometry.display_height;
 }
 
-function update(s) { 
+function update(s) {
+    if (dialogo_aperto()) {
+        ferma_angelo(s);
+        aggiorna_dialoghi(s, angelo);
+        return;
+    }
     muovi_angelo(s);
     aggiorna_acqua(s, angelo);
     raccogli_oggetti(s, angelo);
+    aggiorna_dialoghi(s, angelo);
 }
 
 function destroy(s) {
