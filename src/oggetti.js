@@ -2,7 +2,7 @@ import { riempi_casella, svuota_casella } from "./inventario.js";
 
 const A_PEZZO = 140;
 const A_POMODORO = 420;
-const DISTANZA_RACCOLTA = 100;
+const DISTANZA_RACCOLTA = 80;
 
 let immagini;
 let oggetti;
