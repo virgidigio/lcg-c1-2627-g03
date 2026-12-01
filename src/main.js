@@ -11,5 +11,4 @@ const config = {
   pixel_art: false,
 
 };
-
 PP.game.create(config);
