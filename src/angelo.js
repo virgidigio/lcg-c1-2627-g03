@@ -1,7 +1,7 @@
 import { Y_TERRENO, terreni} from "./livello.js";
 
 const X_ANGELO = 150;
-const L_ANGELO = 225;
+const L_ANGELO = 215;
 const A_ANGELO = 200;
 
 const L_HITBOX = 80;
