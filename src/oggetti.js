@@ -1,6 +1,6 @@
-import { riempi_casella } from "./inventario.js";
+import { riempi_casella, svuota_casella } from "./inventario.js";
 
-const A_PEZZO = 80;
+const A_PEZZO = 140;
 const A_POMODORO = 420;
 const DISTANZA_RACCOLTA = 100;
 
@@ -55,6 +55,24 @@ export function raccogli_oggetti(s, angelo) {
             PP.game_state.set_variable("pomodoro", pomodoro_preso);
             PP.game_state.set_variable("pezzi", pezzi_presi);
             riempi_casella(i);
+        }
+    }
+}
+
+
+export function ha_preso(nome) {
+    for (let i = 0; i < oggetti.length; i++) {
+        if (oggetti[i].nome === nome && oggetti[i].preso) {
+            return true;
+        }
+    }
+    return false;
+}
+
+export function consegna(nome) {
+    for (let i = 0; i < oggetti.length; i++) {
+        if (oggetti[i].nome === nome) {
+            svuota_casella(i);
         }
     }
 }
