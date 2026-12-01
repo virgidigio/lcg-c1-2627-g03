@@ -1,19 +1,18 @@
-const A_GERMOGLIO = 110;
-const A_LAMPIONE = 200;
+const L_FRAME = 208.3;
+const A_FRAME = 170;
+const TEMPO_CRESCITA = 800;
 
-let img_spento;
-let img_acceso;
-let germogli;
+let img_checkpoint;
+let checkpoint;
 let x_ripartenza;
 let y_ripartenza;
 
 export function carica_checkpoint(s) {
-    img_spento = PP.assets.image.load(s, "assets/images/check_1.png");
-    img_acceso = PP.assets.image.load(s, "assets/images/check_2.png");
+    img_checkpoint = PP.assets.sprite.load_spritesheet(s, "assets/images/checkpoint.PNG", L_FRAME, A_FRAME);
 }
 
 export function crea_checkpoint(s, lista, x_partenza, y_partenza) {
-    germogli = [];
+    checkpoint = [];
     x_ripartenza = x_partenza;
     y_ripartenza = y_partenza;
 
@@ -21,43 +20,39 @@ export function crea_checkpoint(s, lista, x_partenza, y_partenza) {
         let x = lista[i][0];
         let y = lista[i][1];
 
-        let lampione = PP.assets.image.add(s, img_acceso, x, y, 0.5, 1);
-        let scala = A_LAMPIONE / lampione.geometry.display_height;
-        lampione.geometry.scale_x = scala;
-        lampione.geometry.scale_y = scala;
-        lampione.visibility.hidden = true;
+        let c = PP.assets.sprite.add(s, img_checkpoint, x, y, 0.5, 1);
+        PP.assets.sprite.animation_add(c, "spento", 0, 1, 3, -1);
+        PP.assets.sprite.animation_add(c, "cresce", 2, 9, 10, 0);
+        PP.assets.sprite.animation_add(c, "acceso", 10, 11, 3, -1);
+        PP.assets.sprite.animation_play(c, "spento");
 
-        let germoglio = PP.assets.image.add(s, img_spento, x, y, 0.5, 1);
-        scala = A_GERMOGLIO / germoglio.geometry.display_height;
-        germoglio.geometry.scale_x = scala;
-        germoglio.geometry.scale_y = scala;
+        c.acceso = false;
+        c.x_punto = x;
+        c.y_punto = y;
 
-        germoglio.lampione = lampione;
-        germoglio.acceso = false;
-        germoglio.x_punto = x;
-        germoglio.y_punto = y;
-
-        PP.physics.add(s, germoglio, PP.physics.type.STATIC);
-        germogli.push(germoglio);
+        PP.physics.add(s, c, PP.physics.type.STATIC);
+        checkpoint.push(c);
     }
 }
 
 export function collega_checkpoint(s, angelo) {
-    for (let i = 0; i < germogli.length; i++) {
-        PP.physics.add_overlap_f(s, angelo, germogli[i], accendi);
+    for (let i = 0; i < checkpoint.length; i++) {
+        PP.physics.add_overlap_f(s, angelo, checkpoint[i], accendi);
     }
 }
 
-function accendi(s, angelo, germoglio) {
-    if (germoglio.acceso) {
+function accendi(s, angelo, c) {
+    if (c.acceso) {
         return;
     }
-    germoglio.acceso = true;
-    germoglio.visibility.hidden = true;
-    germoglio.lampione.visibility.hidden = false;
+    c.acceso = true;
+    PP.assets.sprite.animation_play(c, "cresce");
+    PP.timers.add_timer(s, TEMPO_CRESCITA, function (s) {
+        PP.assets.sprite.animation_play(c, "acceso");
+    }, false);
 
-    x_ripartenza = germoglio.x_punto;
-    y_ripartenza = germoglio.y_punto;
+    x_ripartenza = c.x_punto;
+    y_ripartenza = c.y_punto;
 }
 
 export function riporta_al_checkpoint(angelo) {
