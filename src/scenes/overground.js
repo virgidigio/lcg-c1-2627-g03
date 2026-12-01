@@ -1,6 +1,6 @@
 import { angelo, carica_angelo, crea_angelo, muovi_angelo, ferma_angelo } 
 from "../angelo.js";
-import { carica_livello, crea_mappa, crea_terreno, crea_erba_deco, crea_camera }
+import { carica_livello, crea_mappa, crea_terreno, crea_erba_layer, crea_camera }
 from "../livello.js";
 import { carica_piattaforme, crea_piattaforme }
 from "../piattaforme.js";
@@ -160,7 +160,7 @@ function create(s) {
     collega_checkpoint(s, angelo);
     crea_piattaforme(s, angelo, PIATTAFORME);
     crea_oggetti(s, OGGETTI);
-    crea_erba_deco(s);
+    crea_erba_layer(s);
     crea_camera(s);
     crea_testi_acqua(s);
     crea_inventario(s, OGGETTI);
