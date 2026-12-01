@@ -101,5 +101,4 @@ function update(s) {
 function destroy(s) {
 
 }
-
 PP.scenes.add("storia", preload, create, update, destroy);
