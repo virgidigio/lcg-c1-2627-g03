@@ -6,7 +6,7 @@ const A_ANGELO = 200;
 
 const L_HITBOX = 80;
 const A_HITBOX = 150;
-const X_HITBOX = 73;
+const X_HITBOX = 45;
 const Y_HITBOX = 40;
 
 const VEL_SALTO = 1000;
@@ -88,4 +88,9 @@ function cammina(s) {
     } else {
         PP.physics.set_velocity_x(angelo, 0);
     }
+}
+
+export function ferma_angelo(s) {
+    PP.physics.set_velocity_x(angelo, 0);
+    anima_angelo();
 }
