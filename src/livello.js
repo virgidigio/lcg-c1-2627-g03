@@ -36,7 +36,7 @@ export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
         let altezza = (spessori && spessori[i]) ? spessori[i] : (A_LIVELLO - y);
         let t = PP.assets.tilesprite.add(s, img, x_terreno[i], y, l_terreno[i], altezza, 0, 0);
 
-        t.visibility.alpha = 0.5;
+        t.visibility.alpha = 0;
         PP.physics.add(s, t, PP.physics.type.STATIC);
         terreni.push(t);
     }
