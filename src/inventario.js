@@ -86,7 +86,6 @@ export function nascondi_timer() {
     box_timer.visibility.hidden = true;
     testo_timer.visibility.hidden = true;
 }
-
 export function svuota_casella(i) {
     let casella = caselle[i];
     casella.icona.visibility.alpha = 0.3;
