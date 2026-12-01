@@ -98,7 +98,6 @@ function update(s) {
         PP.scenes.start("copertina");
     }
 }
-
 function destroy(s) {
 
 }

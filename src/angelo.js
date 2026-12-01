@@ -6,7 +6,7 @@ const A_ANGELO = 200;
 
 const L_HITBOX = 80;
 const A_HITBOX = 150;
-const X_HITBOX = 45;
+const X_HITBOX = 40;
 const Y_HITBOX = 40;
 
 const VEL_SALTO = 1000;
