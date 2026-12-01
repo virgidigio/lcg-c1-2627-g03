@@ -92,7 +92,6 @@ function sgretola(s, p) {
             PP.assets.destroy(pezzo);
         }, false);
     }
-
     PP.timers.add_timer(s, TEMPO_RICOMPARSA, function (s) {
         p.ph_obj.body.enable = true;
         trasparenza(p, 1);
