@@ -1,12 +1,12 @@
 import { crea_tasto_home } from "../home.js";
 
 const PAGINE = [
-    "storia 1.png",
-    "storia 1.2.png",
-    "storia 2.png",
-    "storia 2.2.png",
-    "storia 3.png",
-    "storia 3.3.png"
+    "tavola1_testo.png",
+    "tavola1.png",
+    "tavola2_testo.png",
+    "tavola2.png",
+    "tavola3_testo.png",
+    "tavola3.png"
 ];
 
 const BORDO = 256;

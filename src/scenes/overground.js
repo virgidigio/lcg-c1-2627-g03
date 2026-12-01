@@ -89,11 +89,11 @@ const PIATTAFORME = [
 ];
 
 const OGGETTI = [
-    ["pomodoro", "pomodoro.png", 1627, 1491],
-    ["pezzo 1", "pezzo 1.png", 2158, 2349],
-    ["pezzo 2", "pezzo 2.png", 5585, 607],
-    ["pezzo 3", "pezzo 3.png", 7611, 2193],
-    ["pezzo 4", "pezzo 4.png", 10960, 1010]
+    ["pomodoro", "item_pomodoro.png", 1627, 1491],
+    ["pezzo 1", "item_pezzo1.png", 2158, 2349],
+    ["pezzo 2", "item_pezzo2.png", 5585, 607],
+    ["pezzo 3", "item_pezzo3.png", 7611, 2193],
+    ["pezzo 4", "item_pezzo4.png", 10960, 1010]
 ];
 
 const CHECKPOINT = [

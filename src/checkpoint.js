@@ -8,7 +8,7 @@ let x_ripartenza;
 let y_ripartenza;
 
 export function carica_checkpoint(s) {
-    img_checkpoint = PP.assets.sprite.load_spritesheet(s, "assets/images/checkpoint.PNG", L_FRAME, A_FRAME);
+    img_checkpoint = PP.assets.sprite.load_spritesheet(s, "assets/images/checkpoint.png", L_FRAME, A_FRAME);
 }
 
 export function crea_checkpoint(s, lista, x_partenza, y_partenza) {

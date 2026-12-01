@@ -10,8 +10,8 @@ const ANTICIPO_CAMERA = 200;
 export let terreni;
 
 
-let erba_deco;
-let img_erba_deco;
+let erba_layer;
+let img_erba_layer;
 
 let mappa;
 let img_mappa;
@@ -20,9 +20,9 @@ let img_mappa;
 
 export function carica_livello(s) {
     img_mappa = PP.assets.image.load(s,
-        "assets/images/mappaPlatform.png");
-    img_erba_deco = PP.assets.image.load(s,
-        "assets/images/erbetta.png");
+        "assets/images/sfondo_platform.png");
+    img_erba_layer = PP.assets.image.load(s,
+        "assets/images/layer_erbetta.png");
 }
 export function crea_mappa(s) {
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
@@ -42,8 +42,8 @@ export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
     }
 }
 
-export function crea_erba_deco(s) {
-    erba_deco = PP.assets.tilesprite.add(s, img_erba_deco, 0, Y_TERRENO - 21, L_LIVELLO, A_TERRENO, 0, 0);
+export function crea_erba_layer(s) {
+    erba_layer = PP.assets.tilesprite.add(s, img_erba_layer, 0, Y_TERRENO - 21, L_LIVELLO, A_TERRENO, 0, 0);
 }
 
 export function crea_camera(s) {

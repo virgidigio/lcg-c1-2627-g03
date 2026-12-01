@@ -6,10 +6,10 @@ let img_talpa;
 let img_tarma;
 
 export function carica_animali(s) {
-    img_rana = PP.assets.sprite.load_spritesheet(s, "assets/images/dialogo rana.png", 225, 300);
-    img_gufo = PP.assets.sprite.load_spritesheet(s, "assets/images/dialogo gufo.png", 300, 300);
-    img_talpa = PP.assets.sprite.load_spritesheet(s, "assets/images/dialogo talpa.png", 250, 200);
-    img_tarma = PP.assets.sprite.load_spritesheet(s, "assets/images/dialogo tarma.png", 225, 220);
+    img_rana = PP.assets.sprite.load_spritesheet(s, "assets/images/sprite_rana.png", 225, 300);
+    img_gufo = PP.assets.sprite.load_spritesheet(s, "assets/images/sprite_gufo.png", 300, 300);
+    img_talpa = PP.assets.sprite.load_spritesheet(s, "assets/images/sprite_talpa.png", 250, 200);
+    img_tarma = PP.assets.sprite.load_spritesheet(s, "assets/images/sprite_tarma.png", 225, 220);
 }
 
 export function crea_animali(s, posizioni) {

@@ -2,7 +2,7 @@ import { ha_preso, consegna } from "./oggetti.js";
 
 const RANA = {
     chiave: "rana",
-    ritratto: "hopper_dialogo.png",
+    ritratto: "dialogo_rana.png",
     serve: ["pezzo 1"],
     senza_pezzo: [
         ["Hopper", "Bro, senza prove è solo hate. Torna quando hai qualcosa da farmi vedere."]
@@ -36,7 +36,7 @@ const RANA = {
 
 const GUFO = {
     chiave: "gufo",
-    ritratto: "owlbert_dialogo.png",
+    ritratto: "dialogo_gufo.png",
     serve: ["pezzo 2"],
     senza_pezzo: [
         ["Dr. Owlbert", "Un’affermazione senza prove è scientificamente irrilevante. Fuori."]
@@ -72,7 +72,7 @@ const GUFO = {
 
 const TALPA = {
     chiave: "talpa",
-    ritratto: "molly_dialogo.png",
+    ritratto: "dialogo_talpa.png",
     serve: ["pezzo 3"],
     senza_pezzo: [
         ["Molly", "Sì, sì, smetto subito… appena finisco questa galleria. E quella dopo."]
@@ -107,7 +107,7 @@ const TALPA = {
 
 const TARMA = {
     chiave: "tarma",
-    ritratto: "mothilda_dialogo.png",
+    ritratto: "dialogo_tarma.png",
     serve: ["pezzo 4", "pomodoro"],
     senza_pezzo: [
         ["Mothilda", "Vieni a mani vuote da me? Che maleducato."]
@@ -150,7 +150,7 @@ const TARMA = {
 const DISTANZA_X = 220;
 const DISTANZA_Y = 110;
 
-let img_viandante;
+let img_angelo;
 let img_rana;
 let animali;
 let aperto;
@@ -160,14 +160,14 @@ let indice;
 let in_scelta;
 
 let sfondo_scuro;
-let ritratto_viandante;
+let ritratto_angelo;
 let pannello;
 let testo_nome;
 let testo_battuta;
 let testo_tasti;
 
 export function carica_dialoghi(s) {
-    img_viandante = PP.assets.image.load(s, "assets/images/viandante_dialogo.png");
+    img_angelo = PP.assets.image.load(s, "assets/images/dialogo_angelo.png");
     img_rana = PP.assets.image.load(s, "assets/images/" + RANA.ritratto);
 }
 
@@ -193,8 +193,8 @@ export function crea_dialoghi(s, lista_animali) {
     sfondo_scuro = PP.shapes.rectangle_add(s, 640, 360, 1280, 720, "0x000000", 0.35);
     sfondo_scuro.ph_obj.setScrollFactor(0);
 
-    ritratto_viandante = PP.assets.image.add(s, img_viandante, 0, 0, 0, 0);
-    ritratto_viandante.ph_obj.setScrollFactor(0);
+    ritratto_angelo = PP.assets.image.add(s, img_angelo, 0, 0, 0, 0);
+    ritratto_angelo.ph_obj.setScrollFactor(0);
 
     let ritratto_rana = PP.assets.image.add(s, img_rana, 0, 0, 0, 0);
     let scala = 1280 / ritratto_rana.geometry.display_width;
@@ -370,7 +370,7 @@ function chiudi() {
 
 function mostra_finestra() {
     sfondo_scuro.visibility.hidden = false;
-    ritratto_viandante.visibility.hidden = false;
+    ritratto_angelo.visibility.hidden = false;
     if (animale_attivo.ritratto !== null) {
         animale_attivo.ritratto.visibility.hidden = false;
     }
@@ -382,7 +382,7 @@ function mostra_finestra() {
 
 function nascondi_finestra() {
     sfondo_scuro.visibility.hidden = true;
-    ritratto_viandante.visibility.hidden = true;
+    ritratto_angelo.visibility.hidden = true;
     for (let i = 0; i < animali.length; i++) {
         if (animali[i].ritratto !== null) {
             animali[i].ritratto.visibility.hidden = true;
