@@ -8,6 +8,7 @@ const config = {
   background_color: 0x7bd5ff,
   gravity_value: 2000,
   debug_mode: true,
+  pixel_art: false,
 
 };
 
