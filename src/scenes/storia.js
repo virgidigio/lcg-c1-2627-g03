@@ -35,11 +35,6 @@ function create(s) {
         let larghezza = pagina.geometry.display_width - 2 * BORDO;
         let altezza = pagina.geometry.display_height - 2 * BORDO;
         let scala = 1280 / larghezza;
-        if (altezza * scala > 720) {
-            scala = 720 / altezza;
-        }
-        pagina.geometry.scale_x = scala;
-        pagina.geometry.scale_y = scala;
         pagina.visibility.hidden = true;
         pagine.push(pagina);
     }
