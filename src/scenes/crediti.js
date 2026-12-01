@@ -31,5 +31,4 @@ function update(s) {
 function destroy(s) {
 
 }
-
 PP.scenes.add("crediti", preload, create, update, destroy);
