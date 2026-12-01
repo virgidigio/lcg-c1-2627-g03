@@ -7,7 +7,7 @@ const A_ICONA = 58;
 const A_ICONA_POMODORO = 330;
 
 const L_TIMER = 200;
-const X_TIMER = 1280 - 20 - L_TIMER;
+const X_TIMER = 1280 - 140 - L_TIMER;
 
 let icone;
 let caselle;
