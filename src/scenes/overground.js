@@ -16,6 +16,8 @@ import { carica_animali, crea_animali }
 from "../animali.js";
 import { carica_dialoghi, crea_dialoghi, dialogo_aperto, aggiorna_dialoghi }
 from "../dialoghi.js";
+import { crea_tasto_home }
+from "../home.js";
 
 const X_TERRENO = [0, 0, 0, 2075, 2710, 2956, 3286, 3436, 3436, 4119, 4365, 5120, 6240, 7180, 7644, 7780, 0, 6034, 7339, 7943, 7943, 7955, 8067, 8202, 8203, 8311, 8445, 8599, 8718, 8874, 9290, 9316, 9382, 9382, 9445, 9964, 10013, 10489, 10637, 10807, 10807, 11637, 12099, 12231, 12964, 15397, 15561];
 const L_TERRENO = [16000, 2075, 2396, 246, 246, 330, 150, 929, 136, 246, 2974, 136, 1164, 763, 136, 163, 200, 136, 862, 255, 136, 763, 136, 136, 163, 566, 566, 855, 4992, 442, 1347, 442, 273, 1107, 566, 214, 442, 3256, 2916, 519, 1422, 592, 1347, 136, 442, 163, 439];
@@ -95,15 +97,15 @@ const OGGETTI = [
 ];
 
 const CHECKPOINT = [
-    [4660, 2044],
-    [7949, 586]
+    [4660, 2053],
+    [7949, 595]
 ];
 
 const ANIMALI = [
-    [4030, 1097],
-    [6366, 572],
-    [8847, 2044],
-    [15108, 1515]
+    [4103, 1179],
+    [6366, 599],
+    [8847, 2062],
+    [15108, 1524]
 ];
 
 const TRAPPOLE = [
@@ -163,6 +165,7 @@ function create(s) {
     crea_testi_acqua(s);
     crea_inventario(s, OGGETTI);
     crea_dialoghi(s, animali);
+    crea_tasto_home(s);
 }
 
 function crea_stagno(s) {
