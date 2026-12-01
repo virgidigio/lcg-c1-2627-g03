@@ -62,7 +62,6 @@ function update(s) {
 }
 
 function destroy(s) {
-
 }
 
 PP.scenes.add("copertina", preload, create, update, destroy);
