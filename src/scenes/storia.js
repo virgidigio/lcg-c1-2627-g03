@@ -51,7 +51,7 @@ function create(s) {
     tasto_gioca = PP.shapes.rectangle_add(s, 1000, 660, 520, 80, "0x192E29", 0.9);
     PP.shapes.set_stroke(tasto_gioca, 2, "0xF6F0DE", 0.8);
     testo_gioca = PP.shapes.text_styled_add(s, 1000, 660,
-        "Riuscirà  l'angelo a recuperare i pezzi\ne salvare l'ambiente?   GIOCA",
+        "Riuscirà  l'angelo a recuperare i pezzi, riuscirà a salvare l'ambiente?   GIOCA",
         20, "Arial", "bold", "0xF6F0DE", null, 0.5, 0.5);
     PP.interactive.mouse.add(tasto_gioca, "pointerdown", vai_al_gioco);
 
