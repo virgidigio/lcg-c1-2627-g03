@@ -43,8 +43,8 @@ const GUFO = {
     ],
     con_pezzo: [
         ["Dr. Owlbert", "Silenzio! Esperimento in corso. Ho ancora diciassette minuti."],
-        ["consegna", "pezzo 2"],
         ["Viandante", "L’ampolla si è rotta. Io c’ero."],
+        ["consegna", "pezzo 2"],
         ["Dr. Owlbert", "Una testimonianza non è una prova. Senza dati, la tua affermazione è scientificamente irrilevante."],
         ["Viandante", "E questo laboratorio?"],
         ["Dr. Owlbert", "Necessario. Il legno di quest’albero alimenta le mie macchine. Il progresso ha un costo, giovane."]
@@ -110,22 +110,22 @@ const TARMA = {
     ritratto: "",
     serve: ["pezzo 4", "pomodoro"],
     senza_pezzo: [
-        ["Lady Lux", "Vieni a mani vuote da me? Che maleducato."]
+        ["Mothilda", "Vieni a mani vuote da me? Che maleducato."]
     ],
     solo_pezzo: [
-        ["Lady Lux", "L’ampolla è rotta? Lo so da secoli, tesoro."],
-        ["Lady Lux", "Il mercato non ha bisogno dell’elisir, ha bisogno di clienti."],
-        ["Lady Lux", "Lavora per me. Una galleria tutta tua, uno stipendio, un titolo."]
+        ["Mothilda", "L’ampolla è rotta? Lo so da secoli, tesoro."],
+        ["Mothilda", "Il mercato non ha bisogno dell’elisir, ha bisogno di clienti."],
+        ["Mothilda", "Lavora per me. Una galleria tutta tua, uno stipendio, un titolo."]
     ],
     con_pezzo: [
-        ["Lady Lux", "Oh, il famoso viandante. Quello che ha rotto l’ampolla. Mi hai fatto un regalo, sai?"],
+        ["Mothilda", "Oh, il famoso viandante. Quello che ha rotto l’ampolla. Mi hai fatto un regalo, sai?"],
         ["Viandante", "Un regalo?"],
-        ["Lady Lux", "L’immortalità non mi interessa più. Ma il mercato dell’immortalità… quello non chiude mai."],
-        ["Lady Lux", "Lavora per me. Una galleria tutta tua, uno stipendio, un titolo. Cosa vuoi di più?"],
+        ["Mothilda", "L’immortalità non mi interessa più. Ma il mercato dell’immortalità… quello non chiude mai."],
+        ["Mothilda", "Lavora per me. Una galleria tutta tua, uno stipendio, un titolo. Cosa vuoi di più?"],
         ["consegna", "pezzo 4"],
         ["consegna", "pomodoro"],
         ["Viandante", "Questo viene dall’orto dove vivevamo tutti."],
-        ["Lady Lux", "…Un pomodoro. Che cosa ridicola."]
+        ["Mothilda", "…Un pomodoro. Che cosa ridicola."]
     ],
     scelte: [
         "Cresce ancora, senza elisir. Le cose vivono anche senza essere eterne.",
@@ -134,16 +134,16 @@ const TARMA = {
     ],
     giusta: 0,
     convinto: [
-        ["Lady Lux", "…Un pomodoro. Che cosa ridicola. …È ancora così rosso. Fermate le macchine."]
+        ["Mothilda", "…Un pomodoro. Che cosa ridicola. …È ancora così rosso. Fermate le macchine."]
     ],
     non_convinto: [
-        ["Lady Lux", "Peccato. Avresti fatto carriera."]
+        ["Mothilda", "Peccato. Avresti fatto carriera."]
     ],
     di_nuovo: [
-        ["Lady Lux", "Hai cambiato idea? No? Allora non farmi perdere tempo. Il tempo è denaro."]
+        ["Mothilda", "Hai cambiato idea? No? Allora non farmi perdere tempo. Il tempo è denaro."]
     ],
     finito: [
-        ["Lady Lux", "…È ancora così rosso. Fermate le macchine."]
+        ["Mothilda", "…È ancora così rosso. Fermate le macchine."]
     ]
 };
 
