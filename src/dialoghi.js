@@ -36,7 +36,7 @@ const RANA = {
 
 const GUFO = {
     chiave: "gufo",
-    ritratto: "",
+    ritratto: "owlbert_dialogo.png",
     serve: ["pezzo 2"],
     senza_pezzo: [
         ["Dr. Owlbert", "Un’affermazione senza prove è scientificamente irrilevante. Fuori."]
@@ -72,7 +72,7 @@ const GUFO = {
 
 const TALPA = {
     chiave: "talpa",
-    ritratto: "",
+    ritratto: "molly_dialogo.png",
     serve: ["pezzo 3"],
     senza_pezzo: [
         ["Molly", "Sì, sì, smetto subito… appena finisco questa galleria. E quella dopo."]
@@ -107,7 +107,7 @@ const TALPA = {
 
 const TARMA = {
     chiave: "tarma",
-    ritratto: "",
+    ritratto: "mothilda_dialogo.png",
     serve: ["pezzo 4", "pomodoro"],
     senza_pezzo: [
         ["Mothilda", "Vieni a mani vuote da me? Che maleducato."]
