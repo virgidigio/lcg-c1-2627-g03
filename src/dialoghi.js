@@ -373,6 +373,7 @@ function nascondi_finestra() {
         if (animali[i].ritratto !== null) {
             animali[i].ritratto.visibility.hidden = true;
         }
+        
     }
     pannello.visibility.hidden = true;
     testo_nome.visibility.hidden = true;
