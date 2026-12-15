@@ -40,10 +40,10 @@ function create(s) {
     crea_freccia(s, 100, 685, "← Indietro", indietro);
     crea_freccia(s, 1180, 685, "Avanti →", avanti);
 
-    tasto_gioca = PP.shapes.rectangle_add(s, 640, 625, 850, 80, "0x192E29", 0.9);
+    tasto_gioca = PP.shapes.rectangle_add(s, 1100, 640, 280, 120, "0x192E29", 1);
 
-testo_gioca = PP.shapes.text_styled_add(s, 640, 625,
-    "Riuscirà l'angelo a recuperare i pezzi e a salvare l'ambiente?\nGIOCA →",
+testo_gioca = PP.shapes.text_styled_add(s, 1100, 640,
+    "Aiuta l'angelo a\nsalvare l'ambiente!",
     20, "Arial", "bold", "0xF6F0DE", null, 0.5, 0.5);
 
 PP.interactive.mouse.add(tasto_gioca, "pointerdown", avanti);
