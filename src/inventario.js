@@ -4,7 +4,7 @@ const X_INIZIO = 20;
 const Y_INIZIO = 20;
 
 const A_ICONA = 44;
-const A_ICONA_POMODORO = 330;
+const A_ICONA_POMODORO = 100;
 
 const L_TIMER = 200;
 const X_TIMER = 1280 - 140 - L_TIMER;
