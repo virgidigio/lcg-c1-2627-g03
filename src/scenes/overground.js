@@ -134,7 +134,6 @@ const Y_PARTENZA = 2069;
 let img_terreno;
 let img_stagno;
 let animali;
-let zona_gufo;
 
 function preload(s) {
     carica_angelo(s);
@@ -170,6 +169,7 @@ function create(s) {
         PP.scenes.start("copertina");
     });
     crea_foglie(s);
+
 }
 
 function crea_foglie(s) {
