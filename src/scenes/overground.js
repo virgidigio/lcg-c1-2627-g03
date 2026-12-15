@@ -1,6 +1,6 @@
 import { angelo, carica_angelo, crea_angelo, muovi_angelo, ferma_angelo } 
 from "../angelo.js";
-import { carica_livello, crea_mappa, crea_terreno, crea_camera }
+import { carica_livello, crea_mappa, crea_terreno, crea_camera, muovi_sfondo }
 from "../livello.js";
 import { carica_piattaforme, crea_piattaforme }
 from "../piattaforme.js";
@@ -194,6 +194,7 @@ function update(s) {
         return;
     }
     muovi_angelo(s, sta_nuotando(angelo));
+    muovi_sfondo(s);
     aggiorna_acqua(s, angelo);
     raccogli_oggetti(s, angelo);
     aggiorna_dialoghi(s, angelo);

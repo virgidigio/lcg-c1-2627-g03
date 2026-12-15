@@ -18,9 +18,7 @@ function create(s) {
     if (altezza * scala > 720) {
         scala = 720 / altezza;
     }
-    crediti.geometry.scale_x = scala;
-    crediti.geometry.scale_y = scala;
-
+    
     crea_freccia(s, 100, 685, "← Home", function (s) {
         PP.scenes.start("copertina");
     });

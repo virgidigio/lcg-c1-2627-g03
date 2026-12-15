@@ -7,6 +7,11 @@ const A_TERRENO = 500;
 const A_LIVELLO = 2800;
 const ANTICIPO_CAMERA = 200;
 
+const PARALLAX_BOSCO = 0.2;
+const PARALLAX_CESPUGLI1 = 0.4;
+const PARALLAX_ALBERI = 0.6;
+const PARALLAX_CESPUGLI2 = 0.8;
+
 export let terreni;
 
 let layer_alberi;
@@ -61,6 +66,21 @@ export function crea_mappa(s) {
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
     mappa.tile_geometry.scroll_factor_x = 1;
 }
+
+export function muovi_sfondo(s) {
+    let x = PP.camera.get_scroll_x(s);
+    layer_bosco.tile_geometry.x = x * PARALLAX_BOSCO;
+    layer_cespugli1.tile_geometry.x = x * PARALLAX_CESPUGLI1;
+    layer_alberi.tile_geometry.x = x * PARALLAX_ALBERI;
+    layer_cespugli2.tile_geometry.x = x * PARALLAX_CESPUGLI2;
+}
+
+function crea_layer(s, img) {
+let layer = PP.assets.tilesprite.add(s, img,
+0, 0, LARGHEZZA, ALTEZZA, 0, 0);
+return layer;
+}
+
 
 export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
     terreni = [];
