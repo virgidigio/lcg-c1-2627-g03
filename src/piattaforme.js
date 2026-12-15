@@ -34,7 +34,7 @@ export function crea_piattaforme(s, angelo, piattaforme) {
         }
 
         let hitbox = PP.shapes.rectangle_add(s, x + l / 2, y + a / 2,
-            l, a, "0x7A3CF0", 0);
+            l / 1.2, a / 2.5, "0x7A3CF0", 0);
         PP.physics.add(s, hitbox, PP.physics.type.STATIC);
 
         hitbox.immagini = immagini;
