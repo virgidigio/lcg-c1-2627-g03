@@ -128,7 +128,7 @@ const Y_STAGNO = 2069;
 const L_STAGNO = 1211;
 const A_STAGNO = 501;
 
-const X_PARTENZA = 150;
+const X_PARTENZA = 300;
 const Y_PARTENZA = 2069;
 
 let img_terreno;
