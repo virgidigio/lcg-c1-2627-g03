@@ -16,6 +16,9 @@ let img_erba_layer;
 let mappa;
 let img_mappa;
 
+let terreno;
+let img_terreno;
+
 export function carica_livello(s) {
     img_mappa = PP.assets.image.load(s,
         "assets/images/bg_cielo.png");
