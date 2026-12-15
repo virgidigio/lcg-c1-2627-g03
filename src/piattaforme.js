@@ -1,5 +1,4 @@
 const L_MATTONE = 150;
-const EXTRA_HITBOX = 2;
 
 const TEMPO_CREPA = 250;
 const TEMPO_ROTTURA = 600;
@@ -9,7 +8,7 @@ const TEMPO_RICOMPARSA = 3000;
 let img_platform;
 
 export function carica_piattaforme(s) {
-    img_platform = PP.assets.image.load(s, "assets/images/platform A.PNG");
+    img_platform = PP.assets.image.load(s, "assets/images/piattaforma_terra_s1.png");
 }
 
 export function crea_piattaforme(s, angelo, piattaforme) {
@@ -35,7 +34,7 @@ export function crea_piattaforme(s, angelo, piattaforme) {
         }
 
         let hitbox = PP.shapes.rectangle_add(s, x + l / 2, y + a / 2,
-            l + 2 * EXTRA_HITBOX, a, "0x7A3CF0", 0);
+            l, a, "0x7A3CF0", 0);
         PP.physics.add(s, hitbox, PP.physics.type.STATIC);
 
         hitbox.immagini = immagini;
