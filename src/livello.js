@@ -43,10 +43,10 @@ export function carica_livello(s) {
         "assets/images/bg_layer_bosco.png");
     img_layer_cespugli1 = PP.assets.image.load(s,
         "assets/images/bg_layer_cespugli1.png");
-    img_layer_cespugli2 = PP.assets.image.load(s,
-        "assets/images/bg_layer_cespugli2.png");    
     img_layer_alberi = PP.assets.image.load(s,
         "assets/images/bg_layer_alberi.png");
+    img_layer_cespugli2 = PP.assets.image.load(s,
+        "assets/images/bg_layer_cespugli2.png");    
     zona_gufo = PP.assets.image.load(s, "assets/images/zona_gufo.png");
 }
 
@@ -55,8 +55,8 @@ export function crea_mappa(s) {
     layer_caverna1 = PP.assets.tilesprite.add(s, img_layer_caverna1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_caverna2 = PP.assets.tilesprite.add(s, img_layer_caverna2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_cespugli1 = PP.assets.tilesprite.add(s, img_layer_cespugli1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
-    layer_cespugli2 = PP.assets.tilesprite.add(s, img_layer_cespugli2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_alberi = PP.assets.tilesprite.add(s, img_layer_alberi, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
+    layer_cespugli2 = PP.assets.tilesprite.add(s, img_layer_cespugli2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     zona_gufo = PP.assets.image.add(s, zona_gufo, 5905, 98, 0, 0);
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
     mappa.tile_geometry.scroll_factor_x = 1;
