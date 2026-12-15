@@ -4,7 +4,7 @@ const VEL_AFFONDA = 120;
 const VEL_NUOTO_SU = 300;
 const VEL_NUOTO_GIU = 500;
 const RIDUZIONE_CAMMINA = 0.6;
-const VEL_SALTO_ACQUA = 1000;
+const VEL_SALTO_ACQUA = 1250;
 
 const TEMPO_ARIA = 10000;
 const TEMPO_MESSAGGIO = 1500;
@@ -61,6 +61,10 @@ function trova_zona(angelo) {
     return -1;
 }
 
+export function sta_nuotando(angelo) {
+    return trova_zona(angelo) !== -1 && !salto_in_corso;
+}
+
 export function aggiorna_acqua(s, angelo) {
     let z = trova_zona(angelo);
 
@@ -69,6 +73,9 @@ export function aggiorna_acqua(s, angelo) {
             return;
         }
         salto_in_corso = false;
+        if (z !== -1) {
+            PP.physics.set_allow_gravity(angelo, false);
+        }
     }
 
     if (z === -1) {
@@ -85,20 +92,22 @@ export function aggiorna_acqua(s, angelo) {
         entra_acqua(s, angelo);
     }
 
-    PP.physics.set_velocity_x(angelo, PP.physics.get_velocity_x(angelo) * RIDUZIONE_CAMMINA);
-
-    let piedi = angelo.geometry.body_y + 150;
+    let testa = angelo.geometry.body_y;
     let superficie = zone[z][1];
 
-    if (PP.interactive.kb.is_key_just_down(s, TASTO_SALTO) && piedi < superficie + 60) {
+    if (PP.interactive.kb.is_key_just_down(s, TASTO_SALTO) && testa <= superficie) {
+        aria_piena = true;
+        nascondi_timer();
         PP.physics.set_allow_gravity(angelo, true);
         PP.physics.set_velocity_y(angelo, -VEL_SALTO_ACQUA);
         salto_in_corso = true;
         return;
     }
 
+    PP.physics.set_velocity_x(angelo, PP.physics.get_velocity_x(angelo) * RIDUZIONE_CAMMINA);
+
     if (PP.interactive.kb.is_key_down(s, TASTO_SU)) {
-        if (piedi < superficie + 30) {
+        if (angelo.geometry.body_y <= superficie - 10) {
             PP.physics.set_velocity_y(angelo, 0);
         } else {
             PP.physics.set_velocity_y(angelo, -VEL_NUOTO_SU);
@@ -109,6 +118,16 @@ export function aggiorna_acqua(s, angelo) {
         PP.physics.set_velocity_y(angelo, VEL_AFFONDA);
     }
 
+    // Il timer parte solo quando anche la testa è sott'acqua.
+    if (testa <= superficie) {
+        aria_piena = true;
+        nascondi_timer();
+        return;
+    }
+    if (aria_piena) {
+        inizio_aria = PP.timers.get_time(s);
+        aria_piena = false;
+    }
     let passato = PP.timers.get_time(s) - inizio_aria;
     let secondi = 10;
     if (passato > 1000) { secondi = 9; }
@@ -129,15 +148,12 @@ export function aggiorna_acqua(s, angelo) {
 
 function entra_acqua(s, angelo) {
     in_acqua = true;
-    if (aria_piena) {
-        inizio_aria = PP.timers.get_time(s);
-        aria_piena = false;
-    }
     PP.physics.set_allow_gravity(angelo, false);
 }
 
 function esci_acqua(angelo) {
     in_acqua = false;
+    aria_piena = true;
     PP.physics.set_allow_gravity(angelo, true);
     nascondi_timer();
 }

@@ -3,7 +3,7 @@ const SPAZIO = 10;
 const X_INIZIO = 20;
 const Y_INIZIO = 20;
 
-const A_ICONA = 58;
+const A_ICONA = 44;
 const A_ICONA_POMODORO = 330;
 
 const L_TIMER = 200;
@@ -24,17 +24,20 @@ export function carica_inventario(s, lista) {
 export function crea_inventario(s, lista) {
     caselle = [];
 
-    let l_pannello = lista.length * (L_CASELLA + SPAZIO) + SPAZIO;
+    let l_pannello = 205;
     let pannello = PP.shapes.rectangle_add(s, X_INIZIO - SPAZIO + l_pannello / 2,
         Y_INIZIO + L_CASELLA / 2, l_pannello, L_CASELLA + 2 * SPAZIO, "0x000000", 0.3);
     pannello.ph_obj.setScrollFactor(0);
 
     for (let i = 0; i < lista.length; i++) {
-        let x = X_INIZIO + i * (L_CASELLA + SPAZIO) + L_CASELLA / 2;
-        let y = Y_INIZIO + L_CASELLA / 2;
+        let posizione = i;
+        if (i === 1) { posizione = 4; }
+        if (i === 4) { posizione = 1; }
+        let x = posizione === 0 ? 58 : 130 + ((posizione - 1) % 2) * 38;
+        let y = posizione === 0 ? 58 : 39 + Math.floor((posizione - 1) / 2) * 38;
 
-        let casella = PP.shapes.rectangle_add(s, x, y, L_CASELLA, L_CASELLA, "0x000000", 0.45);
-        PP.shapes.set_stroke(casella, 2, "0xFFFFFF", 0.6);
+        let casella = PP.shapes.rectangle_add(s, x, y, i === 0 ? L_CASELLA : 40, i === 0 ? L_CASELLA : 40, "0x000000", 0);
+        
         casella.ph_obj.setScrollFactor(0);
 
         let icona = PP.assets.image.add(s, icone[i], x, y, 0.5, 0.5);
@@ -73,7 +76,7 @@ export function riempi_casella(i) {
     let casella = caselle[i];
     casella.icona.ph_obj.clearTint();
     casella.icona.visibility.alpha = 1;
-    PP.shapes.set_stroke(casella, 3, "0xF2D16B", 1);
+    
 }
 
 export function mostra_timer(testo) {
@@ -88,6 +91,7 @@ export function nascondi_timer() {
 }
 export function svuota_casella(i) {
     let casella = caselle[i];
-    casella.icona.visibility.alpha = 0.3;
-    PP.shapes.set_stroke(casella, 3, "0x7BC86C", 1);
+    // Il frammento consegnato resta visibile, ma meno luminoso.
+    casella.icona.visibility.alpha = 0.55;
+    if (i === 0) { casella.icona.visibility.hidden = true; }
 }

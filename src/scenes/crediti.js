@@ -1,4 +1,4 @@
-import { crea_tasto_home } from "../home.js";
+import { crea_freccia } from "../home.js";
 
 const BORDO = 256;
 
@@ -21,15 +21,13 @@ function create(s) {
     crediti.geometry.scale_x = scala;
     crediti.geometry.scale_y = scala;
 
-    PP.shapes.rectangle_add(s, 640, 690, 200, 36, "0x192E29", 0.8);
-    PP.shapes.text_styled_add(s, 640, 690, "Esc  esci",
-        18, "Arial", "bold", "0xF6F0DE", null, 0.5, 0.5);
-
-    crea_tasto_home(s);
+    crea_freccia(s, 100, 685, "← Home", function (s) {
+        PP.scenes.start("copertina");
+    });
 }
 
 function update(s) {
-    if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.ESC)) {
+    if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.LEFT)) {
         PP.scenes.start("copertina");
     }
 }

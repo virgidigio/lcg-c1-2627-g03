@@ -6,7 +6,7 @@ import { carica_piattaforme, crea_piattaforme }
 from "../piattaforme.js";
 import { carica_oggetti, crea_oggetti, raccogli_oggetti }
 from "../oggetti.js";
-import { crea_acqua, crea_testi_acqua, aggiorna_acqua }
+import { crea_acqua, crea_testi_acqua, aggiorna_acqua, sta_nuotando }
 from "../acqua.js";
 import { carica_checkpoint, crea_checkpoint, collega_checkpoint }
 from "../checkpoint.js";
@@ -16,8 +16,7 @@ import { carica_animali, crea_animali }
 from "../animali.js";
 import { carica_dialoghi, crea_dialoghi, dialogo_aperto, aggiorna_dialoghi }
 from "../dialoghi.js";
-import { crea_tasto_home }
-from "../home.js";
+
 
 const X_TERRENO = [0, 0, 0, 2075, 2710, 2956, 3286, 3436, 3436, 4119, 4365, 5120, 6240, 7180, 7644, 7780, 0, 6034, 7339, 7943, 7943, 7955, 8067, 8202, 8203, 8311, 8445, 8599, 8718, 8874, 9290, 9316, 9382, 9382, 9445, 9964, 10013, 10489, 10637, 10807, 10807, 11637, 12099, 12231, 12964, 15397, 15561];
 const L_TERRENO = [16000, 2075, 2396, 246, 246, 330, 150, 929, 136, 246, 2974, 136, 1164, 763, 136, 163, 200, 136, 862, 255, 136, 763, 136, 136, 163, 566, 566, 855, 4992, 442, 1347, 442, 273, 1107, 566, 214, 442, 3256, 2916, 519, 1422, 592, 1347, 136, 442, 163, 439];
@@ -165,7 +164,21 @@ function create(s) {
     crea_testi_acqua(s);
     crea_inventario(s, OGGETTI);
     crea_dialoghi(s, animali);
-    crea_tasto_home(s);
+    let fine = PP.shapes.rectangle_add(s, 14600, 85, 500, 170, "0xFFFFFF", 0);
+    PP.physics.add(s, fine, PP.physics.type.STATIC);
+    PP.physics.add_overlap_f(s, angelo, fine, function (s) {
+        PP.scenes.start("copertina");
+    });
+    crea_foglie(s);
+}
+
+function crea_foglie(s) {
+    for (let i = 0; i < 35; i++) {
+        let x = 300 + Math.random() * 7000;
+        let y = 200 + Math.random() * 1800;
+        let foglia = PP.shapes.rectangle_add(s, x, y, 12, 5, "0x9BA66B", 0.6);
+        foglia.ph_obj.setAngle(Math.random() * 180);
+    }
 }
 
 function crea_stagno(s) {
@@ -180,7 +193,7 @@ function update(s) {
         aggiorna_dialoghi(s, angelo);
         return;
     }
-    muovi_angelo(s);
+    muovi_angelo(s, sta_nuotando(angelo));
     aggiorna_acqua(s, angelo);
     raccogli_oggetti(s, angelo);
     aggiorna_dialoghi(s, angelo);

@@ -151,7 +151,7 @@ const DISTANZA_X = 220;
 const DISTANZA_Y = 110;
 
 let img_angelo;
-let img_rana;
+let immagini_animali;
 let animali;
 let aperto;
 let animale_attivo;
@@ -168,7 +168,7 @@ let testo_tasti;
 
 export function carica_dialoghi(s) {
     img_angelo = PP.assets.image.load(s, "assets/images/dialogo_angelo.png");
-    img_rana = PP.assets.image.load(s, "assets/images/" + RANA.ritratto);
+    immagini_animali = [RANA, GUFO, TALPA, TARMA].map(a => PP.assets.image.load(s, "assets/images/" + a.ritratto));
 }
 
 export function crea_dialoghi(s, lista_animali) {
@@ -196,12 +196,14 @@ export function crea_dialoghi(s, lista_animali) {
     ritratto_angelo = PP.assets.image.add(s, img_angelo, 0, 0, 0, 0);
     ritratto_angelo.ph_obj.setScrollFactor(0);
 
-    let ritratto_rana = PP.assets.image.add(s, img_rana, 0, 0, 0, 0);
-    let scala = 1280 / ritratto_rana.geometry.display_width;
-    ritratto_rana.geometry.scale_x = scala;
-    ritratto_rana.geometry.scale_y = scala;
-    ritratto_rana.ph_obj.setScrollFactor(0);
-    animali[0].ritratto = ritratto_rana;
+    for (let i = 0; i < animali.length; i++) {
+        let ritratto = PP.assets.image.add(s, immagini_animali[i], 0, 0, 0, 0);
+        let scala = 1280 / ritratto.geometry.display_width;
+        ritratto.geometry.scale_x = scala;
+        ritratto.geometry.scale_y = scala;
+        ritratto.ph_obj.setScrollFactor(0);
+        animali[i].ritratto = ritratto;
+    }
 
     pannello = PP.shapes.rectangle_add(s, 640, 590, 600, 230, "0xF6F0DE", 0.95);
     PP.shapes.set_stroke(pannello, 3, "0x192E29", 1);
@@ -279,6 +281,9 @@ function apri(a) {
 
 function scrivi_battuta() {
     let battuta = battute[indice];
+    let parla_viandante = battuta[0] === "Viandante" || battuta[0] === "consegna";
+    ritratto_angelo.visibility.hidden = !parla_viandante;
+    animale_attivo.ritratto.visibility.hidden = parla_viandante;
 
     if (battuta[0] === "consegna") {
         PP.shapes.text_change(testo_nome, "Viandante");
@@ -291,12 +296,14 @@ function scrivi_battuta() {
     } else {
         PP.shapes.text_change(testo_nome, battuta[0]);
         PP.shapes.text_change(testo_battuta, battuta[1]);
-        PP.shapes.text_change(testo_tasti, "Spazio  continua     Esc  esci");
+        PP.shapes.text_change(testo_tasti, "→  continua     Esc  esci");
     }
 }
 
 function mostra_scelte() {
     in_scelta = true;
+    ritratto_angelo.visibility.hidden = false;
+    animale_attivo.ritratto.visibility.hidden = true;
     let scelte = animale_attivo.testi.scelte;
     PP.shapes.text_change(testo_nome, "Viandante");
     PP.shapes.text_change(testo_battuta,
@@ -356,8 +363,7 @@ function usa_tasti(s) {
         return;
     }
 
-    if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.SPACE)
-        || PP.interactive.kb.is_key_just_down(s, PP.key_codes.ENTER)) {
+    if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.RIGHT)) {
         avanti();
     }
 }

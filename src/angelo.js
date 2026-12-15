@@ -55,9 +55,9 @@ PP.assets.sprite.animation_play(angelo, animazione);
 }
 }
 
-export function muovi_angelo(s) {
+export function muovi_angelo(s, nuota) {
     cammina(s);
-    salta(s);
+    if (!nuota) { salta(s); }
     anima_angelo(s);
 }
 

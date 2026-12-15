@@ -1,5 +1,5 @@
 const L_MATTONE = 150;
-const EXTRA_HITBOX = 5;
+const EXTRA_HITBOX = 2;
 
 const TEMPO_CREPA = 250;
 const TEMPO_ROTTURA = 600;
@@ -37,9 +37,6 @@ export function crea_piattaforme(s, angelo, piattaforme) {
         let hitbox = PP.shapes.rectangle_add(s, x + l / 2, y + a / 2,
             l + 2 * EXTRA_HITBOX, a, "0x7A3CF0", 0);
         PP.physics.add(s, hitbox, PP.physics.type.STATIC);
-        hitbox.ph_obj.body.checkCollision.down = false;
-        hitbox.ph_obj.body.checkCollision.left = false;
-        hitbox.ph_obj.body.checkCollision.right = false;
 
         hitbox.immagini = immagini;
         hitbox.y_sopra = y;

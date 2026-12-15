@@ -1,3 +1,4 @@
+
 const LARGHEZZA = 1280;
 const ALTEZZA = 720;
 
