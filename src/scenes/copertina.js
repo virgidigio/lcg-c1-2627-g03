@@ -4,7 +4,7 @@ let luce_gioca;
 let luce_crediti;
 
 function preload(s) {
-    img_copertina = PP.assets.image.load(s, "assets/images/copertina.jpeg");
+    img_copertina = PP.assets.image.load(s, "assets/images/copertina.png");
 }
 
 function create(s) {
