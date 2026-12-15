@@ -9,27 +9,47 @@ const ANTICIPO_CAMERA = 200;
 
 export let terreni;
 
+let layer_alberi;
+let img_layer_alberi;
 
-let erba_layer;
-let img_erba_layer;
+let layer_cespugli1;
+let img_layer_cespugli1;
+
+let layer_cespugli2;
+let img_layer_cespugli2;
+
+let layer_caverna1;
+let img_layer_caverna1;
+
+let layer_caverna2;
+let img_layer_caverna2;
+
+let layer_bosco;
+let img_layer_bosco;
 
 let mappa;
 let img_mappa;
 
-let terreno;
-let img_terreno;
-
 export function carica_livello(s) {
     img_mappa = PP.assets.image.load(s,
-        "assets/images/bg_cielo.png");
-    img_terreno = PP.assets.image.load(s,
         "assets/images/bg_terreno.png");
-    img_erba_layer = PP.assets.image.load(s,
-        "assets/images/layer_erbetta.png");
+    img_layer_caverna1 = PP.assets.image.load(s,
+        "assets/images/bg_layer_caverna1.png");
+    img_layer_caverna2 = PP.assets.image.load(s,
+        "assets/images/bg_layer_caverna2.png");
+    img_layer_bosco = PP.assets.image.load(s,
+        "assets/images/bg_layer_bosco.png");
+    img_layer_cespugli1 = PP.assets.image.load(s,
+        "assets/images/bg_layer_cespugli1.png");
 }
+
 export function crea_mappa(s) {
+    layer_bosco = PP.assets.tilesprite.add(s, img_layer_bosco, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
+    layer_caverna1 = PP.assets.tilesprite.add(s, img_layer_caverna1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
+    layer_caverna2 = PP.assets.tilesprite.add(s, img_layer_caverna2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
+    layer_cespugli1 = PP.assets.tilesprite.add(s, img_layer_cespugli1, 0, 0, L_LIVELLO, A_TERRENO, 0, 0);
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
-    mappa.tile_geometry.scroll_factor_x = 0.5;
+    mappa.tile_geometry.scroll_factor_x = 1;
 }
 
 export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
@@ -44,10 +64,6 @@ export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
         PP.physics.add(s, t, PP.physics.type.STATIC);
         terreni.push(t);
     }
-}
-
-export function crea_erba_layer(s) {
-    erba_layer = PP.assets.tilesprite.add(s, img_erba_layer, 0, Y_TERRENO - 21, L_LIVELLO, A_TERRENO, 0, 0);
 }
 
 export function crea_camera(s) {
