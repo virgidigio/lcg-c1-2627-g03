@@ -16,16 +16,17 @@ let img_erba_layer;
 let mappa;
 let img_mappa;
 
-
-
 export function carica_livello(s) {
     img_mappa = PP.assets.image.load(s,
-        "assets/images/sfondo_platform.png");
+        "assets/images/bg_cielo.png");
+    img_terreno = PP.assets.image.load(s,
+        "assets/images/bg_terreno.png");
     img_erba_layer = PP.assets.image.load(s,
         "assets/images/layer_erbetta.png");
 }
 export function crea_mappa(s) {
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
+    mappa.tile_geometry.scroll_factor_x = 0.5;
 }
 
 export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
