@@ -6,7 +6,7 @@ const config = {
   canvas_width: LARGHEZZA,
   canvas_height: ALTEZZA,
   canvas_id: "area_gioco",
-  background_color: 0x7bd5ff,
+  background_color: 0xe4f5ea,
   gravity_value: 2000,
   debug_mode: true,
   pixel_art: false,
