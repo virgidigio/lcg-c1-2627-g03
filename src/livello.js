@@ -7,10 +7,10 @@ const A_TERRENO = 500;
 const A_LIVELLO = 2800;
 const ANTICIPO_CAMERA = 200;
 
-const PARALLAX_BOSCO = 0.2;
-const PARALLAX_CESPUGLI1 = 0.4;
-const PARALLAX_ALBERI = 0.6;
-const PARALLAX_CESPUGLI2 = 0.8;
+const PARALLAX_BOSCO = 0.08;
+const PARALLAX_CESPUGLI1 = 0.06;
+const PARALLAX_ALBERI = 0.04;
+const PARALLAX_CESPUGLI2 = 0.02;
 
 export let terreni;
 
@@ -57,11 +57,11 @@ export function carica_livello(s) {
 
 export function crea_mappa(s) {
     layer_bosco = PP.assets.tilesprite.add(s, img_layer_bosco, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
-    layer_caverna1 = PP.assets.tilesprite.add(s, img_layer_caverna1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
-    layer_caverna2 = PP.assets.tilesprite.add(s, img_layer_caverna2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_cespugli1 = PP.assets.tilesprite.add(s, img_layer_cespugli1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_alberi = PP.assets.tilesprite.add(s, img_layer_alberi, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_cespugli2 = PP.assets.tilesprite.add(s, img_layer_cespugli2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
+    layer_caverna1 = PP.assets.tilesprite.add(s, img_layer_caverna1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
+    layer_caverna2 = PP.assets.tilesprite.add(s, img_layer_caverna2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     zona_gufo = PP.assets.image.add(s, zona_gufo, 5905, 98, 0, 0);
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
     mappa.tile_geometry.scroll_factor_x = 1;
