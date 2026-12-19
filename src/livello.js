@@ -36,6 +36,14 @@ let mappa;
 let img_mappa;
 
 let zona_gufo;
+let zona_tarma;
+let piattaforma_stagno;
+let piattaforma_rami;
+
+let cartello_lava;
+let cartello_ampolla;
+let cartello_miniera;
+let cartello_rana;
 
 export function carica_livello(s) {
     img_mappa = PP.assets.image.load(s,
@@ -53,6 +61,13 @@ export function carica_livello(s) {
     img_layer_cespugli2 = PP.assets.image.load(s,
         "assets/images/bg_layer_cespugli2.png");    
     zona_gufo = PP.assets.image.load(s, "assets/images/zona_gufo.png");
+    zona_tarma = PP.assets.image.load(s, "assets/images/zona_tarma.png");
+    piattaforma_stagno = PP.assets.image.load(s, "assets/images/piattaforma_stagno.png");
+    cartello_lava = PP.assets.image.load(s, "assets/images/cartello_lava.png");
+    cartello_ampolla = PP.assets.image.load(s, "assets/images/cartello_ampolla.png");
+    cartello_miniera = PP.assets.image.load(s, "assets/images/cartello_miniera.png");
+    cartello_rana = PP.assets.image.load(s, "assets/images/cartello_rana.png");
+    piattaforma_rami = PP.assets.image.load(s, "assets/images/piattaforma_rami.png");
 }
 
 export function crea_mappa(s) {
@@ -63,7 +78,14 @@ export function crea_mappa(s) {
     layer_caverna1 = PP.assets.tilesprite.add(s, img_layer_caverna1, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     layer_caverna2 = PP.assets.tilesprite.add(s, img_layer_caverna2, 0, 0, L_LIVELLO, A_LIVELLO, 0, 0);
     zona_gufo = PP.assets.image.add(s, zona_gufo, 5905, 98, 0, 0);
+    zona_tarma = PP.assets.image.add(s, zona_tarma, 13330, 1006, 0, 0);
     mappa = PP.assets.image.add(s, img_mappa, 0, 0, 0, 0);
+    piattaforma_stagno = PP.assets.image.add(s, piattaforma_stagno, 2485, 1080, 0, 0);
+    cartello_ampolla = PP.assets.image.add(s, cartello_ampolla, 3020, 1950, 0, 0);
+    cartello_miniera = PP.assets.image.add(s, cartello_miniera, 7300, 400, 0, 0);
+    cartello_rana = PP.assets.image.add(s, cartello_rana, 3970, 1910, 0, 0);
+    cartello_lava = PP.assets.image.add(s, cartello_lava, 9100, 2382, 0, 0);
+    piattaforma_rami = PP.assets.image.add(s, piattaforma_rami, 4470, 85, 0, 0);
     mappa.tile_geometry.scroll_factor_x = 1;
 }
 
