@@ -4,9 +4,9 @@ const X_ANGELO = 150;
 const L_ANGELO = 225;
 const A_ANGELO = 200;
 
-const L_HITBOX = 80;
-const A_HITBOX = 150;
-const X_HITBOX = 65;
+const L_HITBOX = 45;
+const A_HITBOX = 146;
+const X_HITBOX = 83;
 const Y_HITBOX = 40;
 
 const VEL_SALTO = 1000;

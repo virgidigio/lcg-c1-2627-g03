@@ -1,3 +1,4 @@
+import { game_over } from "./gameover.js";
 import { mostra_timer, nascondi_timer } from "./inventario.js";
 
 const VEL_AFFONDA = 120;
@@ -35,6 +36,7 @@ export function crea_acqua(s, zone_acqua, x, y) {
         let y = zone[i][1];
         let l = zone[i][2];
         let a = zone[i][3];
+        PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0.25);
         PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0);
     }
 }
@@ -161,17 +163,15 @@ function esci_acqua(angelo) {
 function annega(s, angelo) {
     esci_acqua(angelo);
     aria_piena = true;
-    torna_a_riva(angelo);
+    salto_in_corso = false;
 
-    PP.shapes.text_change(testo_messaggio, "Sei annegato");
-    PP.timers.add_timer(s, TEMPO_MESSAGGIO, function (s) {
-        PP.shapes.text_change(testo_messaggio, "");
-    }, false);
+    game_over(s, angelo, function () {
+        torna_a_riva(angelo);
+    });
 }
 
 function torna_a_riva(angelo) {
-    angelo.geometry.x = x_riva;
-    angelo.geometry.y = y_riva - 100;
+    angelo.ph_obj.body.reset(x_riva, y_riva - 100);
     PP.physics.set_velocity_x(angelo, 0);
     PP.physics.set_velocity_y(angelo, 0);
 }
