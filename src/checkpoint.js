@@ -56,8 +56,7 @@ function accendi(s, angelo, c) {
 }
 
 export function riporta_al_checkpoint(angelo) {
-    angelo.geometry.x = x_ripartenza;
-    angelo.geometry.y = y_ripartenza - 100;
+    angelo.ph_obj.body.reset(x_ripartenza, y_ripartenza - 100);
     PP.physics.set_velocity_x(angelo, 0);
     PP.physics.set_velocity_y(angelo, 0);
 }
