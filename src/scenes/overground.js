@@ -38,7 +38,7 @@ const PIATTAFORME = [
     [3074, 1278, 150, 35, "terra_d1"], // 37
     [3307, 1162, 150, 35, "terra_d1"], // 38
     [3592, 2049, 600, 35, "trasparente"], // 39
-    [3681, 1097, 424, 65, "trasparente"], // 40
+    [3683, 1114, 420, 48, "trasparente"], // 40
     [3681, 1436, 424, 65, "trasparente"], // 41
     [3681, 1770, 424, 65, "trasparente"], // 42
     [4773, 904, 150, 35, "foglia_d1"], // 43
@@ -104,7 +104,7 @@ const CHECKPOINT = [
 const ANIMALI = [
     [4000, 1199], // Rana
     [6366, 605],  // Gufo
-    [8847, 2150], // Talpa
+    [8847, 2062], // Talpa
     [15108, 1535] // Tarma
 ];
 
@@ -186,9 +186,10 @@ function crea_trappole(s) {
         PP.assets.sprite.animation_add(grafica, "lava", 0, 7, 8, -1);
         PP.assets.sprite.animation_play(grafica, "lava");
         PP.physics.add(s, lava, PP.physics.type.STATIC);
-        PP.physics.add_overlap_f(s, angelo, lava, function (s) {
-            game_over(s, angelo, function () { riporta_al_checkpoint(angelo); });
-        });
+        //  PP.physics.add_overlap_f(s, angelo, lava, function (s) {
+        //    game_over(s, angelo, function () 
+        // { riporta_al_checkpoint(angelo); });
+       // });
     }
 }
 
@@ -236,9 +237,13 @@ function update(s) {
         }
         return;
     }
-    if (!dialogo_aperto() && animali.every(a => a.dialogo_finito)) {
-        mostra_finale(s);
-        return;
+    if (!dialogo_aperto() &&
+    angelo.geometry.x > 14563 &&
+    angelo.geometry.x < 14713 &&
+    angelo.ph_obj.body.bottom <= 152 &&
+    PP.physics.is_on_ground(angelo)) {
+    mostra_finale(s);
+    return;
     }
     if (dialogo_aperto()) {
         ferma_angelo(s);

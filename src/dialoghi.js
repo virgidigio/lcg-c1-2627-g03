@@ -175,6 +175,13 @@ export function crea_dialoghi(s, lista_animali) {
     animali = lista_animali;
     aperto = false;
     in_scelta = false;
+    
+    PP.interactive.kb.is_key_down(s, PP.key_codes.E);
+    PP.interactive.kb.is_key_down(s, PP.key_codes.RIGHT);
+    PP.interactive.kb.is_key_down(s, PP.key_codes.ESC);
+    PP.interactive.kb.is_key_down(s, PP.key_codes.ONE);
+    PP.interactive.kb.is_key_down(s, PP.key_codes.TWO);
+    PP.interactive.kb.is_key_down(s, PP.key_codes.THREE);
 
     animali[0].testi = RANA;
     animali[1].testi = GUFO;
@@ -184,6 +191,7 @@ export function crea_dialoghi(s, lista_animali) {
     for (let i = 0; i < animali.length; i++) {
         let a = animali[i];
         a.stato = "nuovo";
+        a.dialogo_finito = false;
         a.invito = PP.shapes.text_styled_add(s, a.geometry.x, a.geometry.y - a.geometry.display_height - 10,
             " [E] Parla ", 20, "Arial", "bold", "0x192E29", "0xC6D6A5", 0.5, 1);
         a.invito.visibility.hidden = true;
@@ -232,6 +240,8 @@ export function aggiorna_dialoghi(s, angelo) {
         return;
     }
 
+    let premi_e = PP.interactive.kb.is_key_just_down(s, PP.key_codes.E);
+
     for (let i = 0; i < animali.length; i++) {
         let a = animali[i];
         let dx = Math.abs(angelo.geometry.x - a.geometry.x);
@@ -240,7 +250,7 @@ export function aggiorna_dialoghi(s, angelo) {
 
         a.invito.visibility.hidden = !vicino;
 
-        if (vicino && PP.interactive.kb.is_key_just_down(s, PP.key_codes.E)) {
+        if (vicino && premi_e) {
             apri(a);
             return;
         }
@@ -369,6 +379,10 @@ function usa_tasti(s) {
 }
 
 function chiudi() {
+    if (animale_attivo.stato === "convinto" || animale_attivo.stato === "rifiutato") {
+        animale_attivo.dialogo_finito = true;
+    }
+
     aperto = false;
     in_scelta = false;
     nascondi_finestra();
