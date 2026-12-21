@@ -20,7 +20,7 @@ export function crea_checkpoint(s, lista, x_partenza, y_partenza) {
         let x = lista[i][0];
         let y = lista[i][1];
 
-        let c = PP.assets.sprite.add(s, img_checkpoint, x, y, 0.5, 1);
+        let c = PP.assets.sprite.add(s, img_checkpoint, x, y+16, 0.5, 1);
         PP.assets.sprite.animation_add(c, "spento", 0, 1, 3, -1);
         PP.assets.sprite.animation_add(c, "cresce", 2, 9, 10, 0);
         PP.assets.sprite.animation_add(c, "acceso", 10, 11, 3, -1);
