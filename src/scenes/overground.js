@@ -1,3 +1,4 @@
+
 import { angelo, carica_angelo, crea_angelo, muovi_angelo, ferma_angelo } 
 from "../angelo.js";
 import { carica_livello, crea_mappa, crea_terreno, crea_camera, muovi_sfondo }
@@ -6,9 +7,10 @@ import { carica_piattaforme, crea_piattaforme }
 from "../piattaforme.js";
 import { carica_oggetti, crea_oggetti, raccogli_oggetti }
 from "../oggetti.js";
+import { game_over, crea_game_over, morte_in_corso } from "../gameover.js";
 import { crea_acqua, crea_testi_acqua, aggiorna_acqua, sta_nuotando }
 from "../acqua.js";
-import { carica_checkpoint, crea_checkpoint, collega_checkpoint }
+import { carica_checkpoint, crea_checkpoint, collega_checkpoint, riporta_al_checkpoint }
 from "../checkpoint.js";
 import { carica_inventario, crea_inventario }
 from "../inventario.js";
@@ -24,67 +26,66 @@ const ALZATE = [0, 311, 501, 90, 90, 260, 526, 163, 291, 253, 526, 654, 914, 104
 const SPESSORI = [0, 311, 190, 90, 90, 260, 526, 163, 128, 90, 526, 128, 260, 128, 1070, 1732, 128, 260, 527, 128, 260, 232, 128, 1014, 315, 315, 128, 477, 232, 765, 128, 36, 88, 315, 36, 837, 124, 313, 36, 168, 36, 1175, 128, 232, 1014, 2571];
 
 const PIATTAFORME = [
-    [878, 1868, 150, 35, false],
-    [1130, 1709, 300, 35, false],
-    [1366, 1921, 300, 35, false],
-    [1502, 1585, 300, 35, false],
-    [2246, 1643, 150, 35, false],
-    [2246, 2261, 300, 35, false],
-    [2506, 1400, 424, 65, false],
-    [2506, 1736, 424, 65, false],
-    [2546, 2049, 600, 35, false],
-    [2996, 1942, 150, 35, false],
-    [3074, 1278, 150, 35, true],
-    [3307, 1162, 150, 35, true],
-    [3592, 2049, 600, 35, false],
-    [3681, 1097, 424, 65, false],
-    [3681, 1436, 424, 65, false],
-    [3681, 1770, 424, 65, false],
-    [4773, 904, 150, 35, true],
-    [4847, 1526, 150, 35, false],
-    [4882, 1028, 450, 35, false],
-    [4968, 1616, 300, 35, false],
-    [5065, 786, 300, 35, true],
-    [5107, 1396, 300, 35, false],
-    [5141, 1101, 300, 35, false],
-    [5441, 1803, 150, 35, false],
-    [5515, 654, 150, 35, true],
-    [5515, 1299, 150, 35, false],
-    [5515, 2015, 150, 35, false],
-    [5662, 883, 300, 35, false],
-    [5907, 918, 150, 35, false],
-    [6101, 572, 600, 35, false],
-    [6118, 1028, 300, 35, false],
-    [6235, 1473, 300, 35, false],
-    [6527, 849, 300, 35, false],
-    [6742, 746, 150, 35, true],
-    [6786, 1213, 150, 35, true],
-    [6933, 573, 300, 35, false],
-    [7189, 538, 300, 35, false],
-    [7950, 1757, 150, 35, false],
-    [8363, 2314, 150, 35, false],
-    [8496, 2538, 150, 35, false],
-    [9013, 887, 150, 35, true],
-    [9141, 1164, 150, 35, true],
-    [10815, 1087, 300, 35, false],
-    [11088, 2009, 150, 35, false],
-    [11113, 1219, 150, 35, false],
-    [11279, 1889, 300, 35, false],
-    [11307, 1368, 150, 35, true],
-    [11576, 1467, 150, 35, true],
-    [11649, 1740, 150, 35, false],
-    [11947, 1616, 150, 35, true],
-    [13445, 1517, 900, 35, false],
-    [13847, 904, 150, 35, true],
-    [14120, 641, 150, 35, false],
-    [14120, 1232, 150, 35, false],
-    [14120, 1982, 300, 35, false],
-    [14370, 372, 150, 35, true],
-    [14521, 2179, 150, 35, false],
-    [14563, 150, 150, 35, true],
-    [14597, 1753, 150, 35, false],
-    [14746, 2389, 150, 35, false],
-    [14811, 1515, 750, 35, false]
+    [878, 1868, 150, 35, "terra_s1"], // 27
+    [1130, 1709, 300, 35, "terra_s2"], // 28
+    [1366, 1921, 300, 35, "terra_s2"], // 29
+    [1502, 1585, 300, 35, "terra_s2"], // 30
+    [2246, 1643, 150, 35, "terra_s1"], // 31
+    [2506, 1400, 424, 65, "trasparente"], // 33
+    [2506, 1736, 424, 65, "trasparente"], // 34
+    [2546, 2049, 600, 35, "trasparente"], // 35
+    [2996, 1942, 150, 35, "trasparente"], // 36
+    [3074, 1278, 150, 35, "terra_d1"], // 37
+    [3307, 1162, 150, 35, "terra_d1"], // 38
+    [3592, 2049, 600, 35, "trasparente"], // 39
+    [3681, 1097, 424, 65, "trasparente"], // 40
+    [3681, 1436, 424, 65, "trasparente"], // 41
+    [3681, 1770, 424, 65, "trasparente"], // 42
+    [4773, 904, 150, 35, "foglia_d1"], // 43
+    [4847, 1526, 150, 35, "trasparente"], // 44
+    [4882, 1028, 450, 35, "trasparente"], // 45
+    [4968, 1616, 300, 35, "trasparente"], // 46
+    [5065, 786, 300, 35, "foglia_d1"], // 47
+    [5107, 1396, 300, 35, "trasparente"], // 48
+    [5141, 1101, 300, 35, "trasparente"], // 49
+    [5441, 1803, 150, 35, "trasparente"], // 50
+    [5515, 654, 150, 35, "foglia_d1"], // 51
+    [5515, 1299, 150, 35, "trasparente"], // 52
+    [5515, 2015, 150, 35, "trasparente"], // 53
+    [5662, 883, 300, 35, "trasparente"], // 54
+    [5907, 918, 150, 35, "trasparente"], // 55
+    [6101, 572, 600, 35, "trasparente"], // 56
+    [6118, 1028, 300, 35, "trasparente"], // 57
+    [6235, 1473, 300, 35, "trasparente"], // 58
+    [6527, 849, 300, 35, "trasparente"], // 59
+    [6742, 746, 150, 35, "foglia_d1"], // 60
+    [6786, 1213, 150, 35, "trasparente"], // 61
+    [6933, 573, 300, 35, "trasparente"], // 62
+    [7189, 538, 300, 35, "trasparente"], // 63
+    [7950, 1757, 150, 35, "legno_s1"], // 64
+    [8363, 2314, 150, 35, "legno_s1"], // 65
+    [8496, 2538, 150, 35, "legno_s1"], // 66
+    [9013, 887, 150, 35, "legno_d1"], // 67
+    [9141, 1164, 150, 35, "legno_d1"], // 68
+    [10815, 1087, 300, 35, "legno_s2"], // 69
+    [11088, 2009, 150, 35, "legno_s1"], // 70
+    [11113, 1219, 150, 35, "legno_s1"], // 71
+    [11279, 1889, 300, 35, "legno_s2"], // 72
+    [11307, 1368, 150, 35, "legno_d1"], // 73
+    [11576, 1467, 150, 35, "legno_d1"], // 74
+    [11649, 1740, 150, 35, "legno_s1"], // 75
+    [11947, 1616, 150, 35, "legno_d1"], // 76
+    [13445, 1517, 900, 35, "trasparente"], // 77
+    [13847, 904, 150, 35, "legno_d1"], // 78
+    [14120, 641, 150, 35, "legno_s1"], // 79
+    [14120, 1232, 150, 35, "legno_s1"], // 80
+    [14120, 1982, 300, 35, "legno_s2"], // 81
+    [14370, 372, 150, 35, "legno_d1"], // 82
+    [14521, 2179, 150, 35, "legno_s1"], // 83
+    [14563, 150, 150, 35, "legno_d1"], // 84
+    [14597, 1753, 150, 35, "legno_s1"], // 85
+    [14746, 2389, 150, 35, "legno_s1"], // 86
+    [14811, 1515, 750, 35, "trasparente"], // 87
 ];
 
 const OGGETTI = [
@@ -96,15 +97,15 @@ const OGGETTI = [
 ];
 
 const CHECKPOINT = [
-    [4660, 2053],
-    [7949, 595]
+    [4660, 2044],
+    [7949, 586]
 ];
 
 const ANIMALI = [
-    [4103, 1179],
-    [6366, 599],
-    [8847, 2062],
-    [15108, 1524]
+    [4103, 1199],
+    [6366, 572],
+    [8847, 2044],
+    [15108, 1515]
 ];
 
 const TRAPPOLE = [
@@ -131,14 +132,20 @@ const A_STAGNO = 501;
 const X_PARTENZA = 300;
 const Y_PARTENZA = 2069;
 
-let img_terreno;
+let img_lava;
+let immagini_finali;
+let finale_aperto;
 let img_stagno;
 let animali;
 
 function preload(s) {
     carica_angelo(s);
     carica_livello(s);
-    img_terreno = PP.assets.image.load(s, "assets/images/placeholderTerreno.png");
+    img_lava = PP.assets.sprite.load_spritesheet(s, "assets/images/hitbox_lava_d1.png", 150, 100);
+    immagini_finali = [];
+    for (let i = 1; i <= 4; i++) {
+        immagini_finali.push(PP.assets.image.load(s, "assets/images/finale" + i + ".png"));
+    }
     img_stagno = PP.assets.image.load(s, "assets/images/sfondo_stagno.png");
     carica_piattaforme(s);
     carica_oggetti(s, OGGETTI);
@@ -152,7 +159,7 @@ function create(s) {
     crea_mappa(s);
     crea_stagno(s);
     crea_acqua(s, ACQUA, X_RIVA, Y_RIVA);
-    crea_terreno(s, img_terreno, X_TERRENO, L_TERRENO, ALZATE, SPESSORI);
+    crea_terreno(s, X_TERRENO, L_TERRENO, ALZATE, SPESSORI);
     crea_checkpoint(s, CHECKPOINT, X_PARTENZA, Y_PARTENZA);
     animali = crea_animali(s, ANIMALI);
     crea_angelo(s, X_PARTENZA, Y_PARTENZA);
@@ -163,13 +170,26 @@ function create(s) {
     crea_testi_acqua(s);
     crea_inventario(s, OGGETTI);
     crea_dialoghi(s, animali);
-    let fine = PP.shapes.rectangle_add(s, 14600, 1, 500, 10, "0xFFFFFF", 0);
-    PP.physics.add(s, fine, PP.physics.type.STATIC);
-    PP.physics.add_overlap_f(s, angelo, fine, function (s) {
-        PP.scenes.start("copertina");
-    });
+    finale_aperto = false;
     crea_foglie(s);
+    crea_trappole(s);
+    crea_game_over(s);
 
+}
+
+function crea_trappole(s) {
+    for (let i = 0; i < TRAPPOLE.length; i++) {
+        let t = TRAPPOLE[i];
+        let lava = PP.shapes.rectangle_add(s, t[0] + t[2] / 2, t[1] + t[3] / 2, t[2], t[3], "0xFF5522", 0);
+        let grafica = PP.assets.sprite.add(s, img_lava, t[0], t[1] + t[3], 0, 0.6);
+        grafica.ph_obj.setDisplaySize(t[2], 100);
+        PP.assets.sprite.animation_add(grafica, "lava", 0, 7, 8, -1);
+        PP.assets.sprite.animation_play(grafica, "lava");
+        PP.physics.add(s, lava, PP.physics.type.STATIC);
+        PP.physics.add_overlap_f(s, angelo, lava, function (s) {
+            game_over(s, angelo, function () { riporta_al_checkpoint(angelo); });
+        });
+    }
 }
 
 function crea_foglie(s) {
@@ -187,7 +207,39 @@ function crea_stagno(s) {
     stagno.geometry.scale_y = A_STAGNO / stagno.geometry.display_height;
 }
 
+function mostra_finale(s) {
+    let convinti = 0;
+    for (let i = 0; i < animali.length; i++) {
+        if (animali[i].stato === "convinto") {
+            convinti++;
+        }
+    }
+    let numero = Math.min(4, convinti + 1);
+    let immagine = PP.assets.image.add(s, immagini_finali[numero - 1], 640, 360, 0.5, 0.5);
+    immagine.ph_obj.setDisplaySize(1280, 720);
+    immagine.ph_obj.setScrollFactor(0);
+    immagine.ph_obj.setDepth(100);
+    let tasto = PP.shapes.text_styled_add(s, 30, 690, "← Home", 22, "Arial", "bold", "0xFFFFFF", "0x333333", 0, 1);
+    tasto.ph_obj.setScrollFactor(0);
+    tasto.ph_obj.setDepth(101);
+    finale_aperto = true;
+    ferma_angelo(s);
+    angelo.ph_obj.scene.physics.pause();
+}
+
 function update(s) {
+    if (morte_in_corso()) return;
+    if (finale_aperto) {
+        if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.LEFT)) {
+            angelo.ph_obj.scene.physics.resume();
+            PP.scenes.start("copertina");
+        }
+        return;
+    }
+    if (!dialogo_aperto() && animali.every(a => a.dialogo_finito)) {
+        mostra_finale(s);
+        return;
+    }
     if (dialogo_aperto()) {
         ferma_angelo(s);
         aggiorna_dialoghi(s, angelo);
@@ -196,6 +248,7 @@ function update(s) {
     muovi_angelo(s, sta_nuotando(angelo));
     muovi_sfondo(s);
     aggiorna_acqua(s, angelo);
+    if (morte_in_corso()) return;
     raccogli_oggetti(s, angelo);
     aggiorna_dialoghi(s, angelo);
 }
