@@ -24,7 +24,7 @@ let doppio_salto_disponibile;
 
 export function carica_angelo(s) {
     img_angelo = PP.assets.sprite.load_spritesheet(s, 
-    "assets/images/sprite_angelo.png", L_ANGELO, A_ANGELO);
+    "assets/images/sprite_angelo_gioco.png", L_ANGELO, A_ANGELO);
     
 }
 
