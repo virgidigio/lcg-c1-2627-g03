@@ -1,26 +1,66 @@
+
 let morto = false;
-let sfondo;
 let testo;
+let filtro;
 
 export function crea_game_over(s) {
     morto = false;
-    sfondo = s.add.rectangle(640, 360, 1280, 720, 0x171719, 0.85).setScrollFactor(0).setDepth(200).setVisible(false);
-    testo = s.add.text(640, 360, "GAME OVER", {fontFamily: "Arial", fontSize: "64px", color: "#ffffff"}).setOrigin(0.5).setScrollFactor(0).setDepth(201).setVisible(false);
 }
 
-export function morte_in_corso() { return morto; }
+export function morte_in_corso() {
+    return morto;
+}
 
 export function game_over(s, angelo, riparti) {
     if (morto) return;
+
     morto = true;
+
     s.physics.pause();
-    sfondo.setVisible(true);
-    testo.setVisible(true);
-    s.time.delayedCall(1500, function () {
-        riparti();
-        sfondo.setVisible(false);
-        testo.setVisible(false);
-        s.physics.resume();
-        morto = false;
+
+    let canvas = s.sys.game.canvas;
+    let area = canvas.getBoundingClientRect();
+
+    filtro = canvas.style.filter;
+    canvas.style.filter = "blur(4px)";
+
+    testo = document.createElement("div");
+
+    Object.assign(testo.style, {
+        position: "fixed",
+        left: area.left + "px",
+        top: area.top + "px",
+        width: area.width + "px",
+        height: area.height + "px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "white",
+        font: "bold 64px Arial",
+        textShadow: "0 2px 8px #333",
+        pointerEvents: "none",
+        zIndex: "1000"
     });
-} 
+
+    testo.textContent = "Game Over";
+
+    document.body.appendChild(testo);
+
+    function pulisci() {
+        canvas.style.filter = filtro;
+        testo.remove();
+        morto = false;
+    }
+
+    s.events.once("shutdown", pulisci);
+
+    s.time.delayedCall(2000, function () {
+        riparti();
+
+        s.events.off("shutdown", pulisci);
+
+        pulisci();
+
+        s.physics.resume();
+    });
+}
