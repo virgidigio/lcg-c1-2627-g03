@@ -1,5 +1,5 @@
 
-const TEMPO_ROTTURA = 1100;
+const TEMPO_ROTTURA = 1000;
 const TEMPO_RICOMPARSA = 3000;
 
 let immagini = {};
