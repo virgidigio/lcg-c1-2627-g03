@@ -102,10 +102,10 @@ const CHECKPOINT = [
 ];
 
 const ANIMALI = [
-    [4000, 1137], // Rana
-    [6366, 603],  // Gufo
-    [8847, 2062], // Talpa
-    [15108, 1522] // Tarma
+    [4500, 1145], // Rana
+    [6366, 605],  // Gufo
+    [8847, 2080], // Talpa
+    [15108, 1528] // Tarma
 ];
 
 const TRAPPOLE = [
