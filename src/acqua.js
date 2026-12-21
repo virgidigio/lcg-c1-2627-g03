@@ -1,5 +1,3 @@
-
-import { game_over } from "./gameover.js";
 import { mostra_timer, nascondi_timer } from "./inventario.js";
 
 const VEL_AFFONDA = 120;
@@ -37,18 +35,14 @@ export function crea_acqua(s, zone_acqua, x, y) {
         let y = zone[i][1];
         let l = zone[i][2];
         let a = zone[i][3];
-
+        PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0.25);
         PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0);
     }
 }
 
 export function crea_testi_acqua(s) {
-    testo_messaggio = PP.shapes.text_styled_add(
-        s, 640, 300, "",
-        48, "Arial", "bold", "0x000000",
-        null, 0.5, 0.5
-    );
-
+    testo_messaggio = PP.shapes.text_styled_add(s, 640, 300, "",
+        48, "Arial", "bold", "0x000000", null, 0.5, 0.5);
     testo_messaggio.ph_obj.setScrollFactor(0);
 }
 
@@ -61,12 +55,10 @@ function trova_zona(angelo) {
         let y = zone[i][1];
         let l = zone[i][2];
         let a = zone[i][3];
-
         if (centro > x && centro < x + l && piedi > y + 20 && piedi <= y + a + 5) {
             return i;
         }
     }
-
     return -1;
 }
 
@@ -81,9 +73,7 @@ export function aggiorna_acqua(s, angelo) {
         if (PP.physics.get_velocity_y(angelo) < 0) {
             return;
         }
-
         salto_in_corso = false;
-
         if (z !== -1) {
             PP.physics.set_allow_gravity(angelo, false);
         }
@@ -93,11 +83,9 @@ export function aggiorna_acqua(s, angelo) {
         if (in_acqua) {
             esci_acqua(angelo);
         }
-
         if (PP.physics.is_on_ground(angelo)) {
             aria_piena = true;
         }
-
         return;
     }
 
@@ -111,18 +99,13 @@ export function aggiorna_acqua(s, angelo) {
     if (PP.interactive.kb.is_key_just_down(s, TASTO_SALTO) && testa <= superficie) {
         aria_piena = true;
         nascondi_timer();
-
         PP.physics.set_allow_gravity(angelo, true);
         PP.physics.set_velocity_y(angelo, -VEL_SALTO_ACQUA);
-
         salto_in_corso = true;
         return;
     }
 
-    PP.physics.set_velocity_x(
-        angelo,
-        PP.physics.get_velocity_x(angelo) * RIDUZIONE_CAMMINA
-    );
+    PP.physics.set_velocity_x(angelo, PP.physics.get_velocity_x(angelo) * RIDUZIONE_CAMMINA);
 
     if (PP.interactive.kb.is_key_down(s, TASTO_SU)) {
         if (angelo.geometry.body_y <= superficie - 10) {
@@ -130,10 +113,8 @@ export function aggiorna_acqua(s, angelo) {
         } else {
             PP.physics.set_velocity_y(angelo, -VEL_NUOTO_SU);
         }
-
     } else if (PP.interactive.kb.is_key_down(s, TASTO_GIU)) {
         PP.physics.set_velocity_y(angelo, VEL_NUOTO_GIU);
-
     } else {
         PP.physics.set_velocity_y(angelo, VEL_AFFONDA);
     }
@@ -144,15 +125,12 @@ export function aggiorna_acqua(s, angelo) {
         nascondi_timer();
         return;
     }
-
     if (aria_piena) {
         inizio_aria = PP.timers.get_time(s);
         aria_piena = false;
     }
-
     let passato = PP.timers.get_time(s) - inizio_aria;
     let secondi = 10;
-
     if (passato > 1000) { secondi = 9; }
     if (passato > 2000) { secondi = 8; }
     if (passato > 3000) { secondi = 7; }
@@ -162,7 +140,6 @@ export function aggiorna_acqua(s, angelo) {
     if (passato > 7000) { secondi = 3; }
     if (passato > 8000) { secondi = 2; }
     if (passato > 9000) { secondi = 1; }
-
     mostra_timer("Aria  " + secondi + " s");
 
     if (passato >= TEMPO_ARIA) {
@@ -178,23 +155,23 @@ function entra_acqua(s, angelo) {
 function esci_acqua(angelo) {
     in_acqua = false;
     aria_piena = true;
-
     PP.physics.set_allow_gravity(angelo, true);
     nascondi_timer();
 }
 
 function annega(s, angelo) {
     esci_acqua(angelo);
-    salto_in_corso = false;
+    aria_piena = true;
+    torna_a_riva(angelo);
 
-    game_over(s, angelo, function () {
-        torna_a_riva(angelo);
-    });
+    PP.shapes.text_change(testo_messaggio, "Sei annegato");
+    PP.timers.add_timer(s, TEMPO_MESSAGGIO, function (s) {
+        PP.shapes.text_change(testo_messaggio, "");
+    }, false);
 }
 
 function torna_a_riva(angelo) {
-    angelo.ph_obj.body.reset(x_riva, y_riva - 100);
-
+    angelo.geometry.x = x_riva;
+    angelo.geometry.y = y_riva - 100;
     PP.physics.set_velocity_x(angelo, 0);
     PP.physics.set_velocity_y(angelo, 0);
-}
