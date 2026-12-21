@@ -104,13 +104,16 @@ return layer;
 }
 
 
-export function crea_terreno(s, img, x_terreno, l_terreno, alzate, spessori) {
+export function crea_terreno(s, x_terreno, l_terreno, alzate, spessori) {
     terreni = [];
 
     for (let i = 0; i < x_terreno.length; i++) {
         let y = Y_TERRENO - alzate[i];
         let altezza = (spessori && spessori[i]) ? spessori[i] : (A_LIVELLO - y);
-        let t = PP.assets.tilesprite.add(s, img, x_terreno[i], y, l_terreno[i], altezza, 0, 0);
+        let t = PP.shapes.rectangle_add(s,
+    x_terreno[i] + l_terreno[i] / 2,
+    y + altezza / 2,
+    l_terreno[i], altezza, "0x000000", 0);
 
         t.visibility.alpha = 0;
         PP.physics.add(s, t, PP.physics.type.STATIC);
