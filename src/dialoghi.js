@@ -235,7 +235,7 @@ export function dialogo_aperto() {
 }
 
 export function aggiorna_dialoghi(s, angelo) {
-     if (aperto) {
+    if (aperto) {
         usa_tasti(s);
         return;
     }
@@ -251,19 +251,6 @@ export function aggiorna_dialoghi(s, angelo) {
         a.invito.visibility.hidden = !vicino;
 
         if (vicino && premi_e) {
-            apri(a);
-            return;
-    }
-
-    for (let i = 0; i < animali.length; i++) {
-        let a = animali[i];
-        let dx = Math.abs(angelo.geometry.x - a.geometry.x);
-        let dy = Math.abs(angelo.geometry.y + 90 - a.geometry.y);
-        let vicino = dx < DISTANZA_X && dy < DISTANZA_Y;
-
-        a.invito.visibility.hidden = !vicino;
-
-        if (vicino && PP.interactive.kb.is_key_just_down(s, PP.key_codes.E)) {
             apri(a);
             return;
         }
