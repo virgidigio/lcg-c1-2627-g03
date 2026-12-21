@@ -237,9 +237,13 @@ function update(s) {
         }
         return;
     }
-    if (!dialogo_aperto() && animali.every(a => a.dialogo_finito)) {
-        mostra_finale(s);
-        return;
+    if (!dialogo_aperto() &&
+    angelo.geometry.x > 14563 &&
+    angelo.geometry.x < 14713 &&
+    angelo.ph_obj.body.bottom <= 152 &&
+    PP.physics.is_on_ground(angelo)) {
+    mostra_finale(s);
+    return;
     }
     if (dialogo_aperto()) {
         ferma_angelo(s);
