@@ -186,9 +186,10 @@ function crea_trappole(s) {
         PP.assets.sprite.animation_add(grafica, "lava", 0, 7, 8, -1);
         PP.assets.sprite.animation_play(grafica, "lava");
         PP.physics.add(s, lava, PP.physics.type.STATIC);
-        PP.physics.add_overlap_f(s, angelo, lava, function (s) {
-            game_over(s, angelo, function () { riporta_al_checkpoint(angelo); });
-        });
+        //  PP.physics.add_overlap_f(s, angelo, lava, function (s) {
+        //    game_over(s, angelo, function () 
+        // { riporta_al_checkpoint(angelo); });
+       // });
     }
 }
 
