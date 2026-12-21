@@ -148,7 +148,7 @@ const TARMA = {
 };
 
 const DISTANZA_X = 220;
-const DISTANZA_Y = 110;
+const DISTANZA_Y = 160;
 
 let img_angelo;
 let immagini_animali;
