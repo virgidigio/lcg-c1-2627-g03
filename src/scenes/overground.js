@@ -210,51 +210,83 @@ function crea_stagno(s) {
 }
 
 function mostra_finale(s) {
-    let convinti = 0;
+     let convinti = 0;
+
     for (let i = 0; i < animali.length; i++) {
         if (animali[i].stato === "convinto") {
             convinti++;
         }
     }
+
     let numero = Math.min(4, convinti + 1);
-    let immagine = PP.assets.image.add(s, immagini_finali[numero - 1], 640, 360, 0.5, 0.5);
+
+    let immagine = PP.assets.image.add(s,
+        immagini_finali[numero - 1], 640, 360, 0.5, 0.5);
+
     immagine.ph_obj.setDisplaySize(1280, 720);
     immagine.ph_obj.setScrollFactor(0);
     immagine.ph_obj.setDepth(100);
-    let tasto = PP.shapes.text_styled_add(s, 30, 690, "← Home", 22, "Arial", "bold", "0xFFFFFF", "0x333333", 0, 1);
+
+    let tasto = PP.shapes.rectangle_add(s,
+        100, 685, 150, 42, "0x192E29", 0.85);
+
+    PP.shapes.set_stroke(tasto, 2, "0xF6F0DE", 0.8);
+
     tasto.ph_obj.setScrollFactor(0);
     tasto.ph_obj.setDepth(101);
+
+    let testo = PP.shapes.text_styled_add(s,
+        100, 685, "← Indietro", 20, "Arial", "bold",
+        "0xF6F0DE", null, 0.5, 0.5);
+
+    testo.ph_obj.setScrollFactor(0);
+    testo.ph_obj.setDepth(102);
+
+    PP.interactive.mouse.add(tasto, "pointerdown", torna_home);
+
     finale_aperto = true;
     ferma_angelo(s);
-    angelo.ph_obj.scene.physics.pause();
+    s.physics.pause();
+}
+
+function torna_home(s) {
+    s.physics.resume();
+    PP.scenes.start("copertina");
 }
 
 function update(s) {
     if (morte_in_corso()) return;
+
     if (finale_aperto) {
         if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.LEFT)) {
-            angelo.ph_obj.scene.physics.resume();
-            PP.scenes.start("copertina");
+            torna_home(s);
         }
         return;
     }
+
     if (!dialogo_aperto() &&
-    angelo.geometry.x > 14563 &&
-    angelo.geometry.x < 14713 &&
-    angelo.ph_obj.body.bottom <= 152 &&
-    PP.physics.is_on_ground(angelo)) {
-    mostra_finale(s);
-    return;
+        angelo.geometry.x >= 14563 &&
+        angelo.geometry.x <= 14713 &&
+        angelo.ph_obj.body.bottom >= 145 &&
+        angelo.ph_obj.body.bottom <= 155 &&
+        PP.physics.is_on_ground(angelo)) {
+
+        mostra_finale(s);
+        return;
     }
+
     if (dialogo_aperto()) {
         ferma_angelo(s);
         aggiorna_dialoghi(s, angelo);
         return;
     }
+
     muovi_angelo(s, sta_nuotando(angelo));
     muovi_sfondo(s);
     aggiorna_acqua(s, angelo);
+
     if (morte_in_corso()) return;
+
     raccogli_oggetti(s, angelo);
     aggiorna_dialoghi(s, angelo);
 }
