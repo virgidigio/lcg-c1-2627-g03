@@ -15,7 +15,8 @@ let immagini;
 let pagine;
 let numero_pagina;
 let tasto_gioca;
-let testo_gioca; 
+let testo_gioca;
+let freccia_avanti;
 
 function preload(s) {
     immagini = [];
@@ -38,7 +39,7 @@ function create(s) {
     }
 
     crea_freccia(s, 100, 685, "← Indietro", indietro);
-    crea_freccia(s, 1180, 685, "Avanti →", avanti);
+   freccia_avanti = crea_freccia(s, 1180, 685, "Avanti →", avanti);
 
     tasto_gioca = PP.shapes.rectangle_add(s, 1100, 640, 280, 120, "0x192E29", 1);
 
@@ -55,6 +56,26 @@ PP.interactive.mouse.add(tasto_gioca, "pointerdown", avanti);
 function mostra_pagina() {
     for (let i = 0; i < pagine.length; i++) {
         pagine[i].visibility.hidden = true;
+    }
+
+    pagine[numero_pagina].visibility.hidden = false;
+
+    if (numero_pagina === pagine.length - 1) {
+
+        freccia_avanti[0].visibility.hidden = true;
+        freccia_avanti[1].visibility.hidden = true;
+
+        tasto_gioca.visibility.hidden = false;
+        testo_gioca.visibility.hidden = false;
+
+    } else {
+
+        freccia_avanti[0].visibility.hidden = false;
+        freccia_avanti[1].visibility.hidden = false;
+
+        tasto_gioca.visibility.hidden = true;
+        testo_gioca.visibility.hidden = true;
+    }
     }
 
     pagine[numero_pagina].visibility.hidden = false;
@@ -88,9 +109,13 @@ function indietro(s) {
 }
 
 function update(s) {
-    if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.RIGHT)) {
+   if (numero_pagina < pagine.length - 1 &&
+        PP.interactive.kb.is_key_just_down(s, PP.key_codes.RIGHT)) {
+
         avanti(s);
+
     } else if (PP.interactive.kb.is_key_just_down(s, PP.key_codes.LEFT)) {
+
         indietro(s);
     }
 }
