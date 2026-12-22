@@ -8,7 +8,7 @@ const config = {
   canvas_id: "area_gioco",
   background_color: 0xe4f5ea,
   gravity_value: 2000,
-  debug_mode: true,
+  debug_mode: false,
   pixel_art: false,
 
 };
