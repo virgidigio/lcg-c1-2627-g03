@@ -317,7 +317,7 @@ function mostra_scelte() {
     let scelte = animale_attivo.testi.scelte;
     PP.shapes.text_change(testo_nome, "Viandante");
     PP.shapes.text_change(testo_battuta,
-        "1)  " + scelte[0] + "\n2)  " + scelte[1] + "\n3)  " + scelte[2]);
+        "[1]  " + scelte[0] + "\n[2]  " + scelte[1] + "\n[3]  " + scelte[2]);
     PP.shapes.text_change(testo_tasti, "1  2  3  scegli     Esc  esci");
 }
 
