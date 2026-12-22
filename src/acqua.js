@@ -36,7 +36,7 @@ export function crea_acqua(s, zone_acqua, x, y) {
         let y = zone[i][1];
         let l = zone[i][2];
         let a = zone[i][3];
-        PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0.25);
+        PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0);
         PP.shapes.rectangle_add(s, x + l / 2, y + a / 2, l, a, "0x2E8FC7", 0);
     }
 }
