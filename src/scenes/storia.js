@@ -20,6 +20,7 @@ let freccia_avanti;
 
 function preload(s) {
     immagini = [];
+
     for (let i = 0; i < PAGINE.length; i++) {
         immagini.push(PP.assets.image.load(s, "assets/images/" + PAGINE[i]));
     }
@@ -29,25 +30,28 @@ function create(s) {
     PP.shapes.rectangle_add(s, 640, 360, 1280, 720, "0xFFFFFF", 1);
 
     pagine = [];
+
     for (let i = 0; i < PAGINE.length; i++) {
         let pagina = PP.assets.image.add(s, immagini[i], 640, 360, 0.5, 0.5);
         let larghezza = pagina.geometry.display_width - 2 * BORDO;
         let altezza = pagina.geometry.display_height - 2 * BORDO;
         let scala = 1280 / larghezza;
+
         pagina.visibility.hidden = true;
         pagine.push(pagina);
     }
 
     crea_freccia(s, 100, 685, "← Indietro", indietro);
-   freccia_avanti = crea_freccia(s, 1180, 685, "Avanti →", avanti);
+    freccia_avanti = crea_freccia(s, 1180, 685, "Avanti →", avanti);
 
-    tasto_gioca = PP.shapes.rectangle_add(s, 1100, 640, 280, 120, "0x192E29", 1);
+    tasto_gioca = PP.shapes.rectangle_add(s,
+        1100, 640, 280, 120, "0x192E29", 1);
 
-testo_gioca = PP.shapes.text_styled_add(s, 1100, 640,
-    "Aiuta l'angelo a\nsalvare l'ambiente!",
-    20, "Arial", "bold", "0xF6F0DE", null, 0.5, 0.5);
+    testo_gioca = PP.shapes.text_styled_add(s, 1100, 640,
+        "Aiuta l'angelo a\nsalvare l'ambiente!",
+        20, "Arial", "bold", "0xF6F0DE", null, 0.5, 0.5);
 
-PP.interactive.mouse.add(tasto_gioca, "pointerdown", avanti);
+    PP.interactive.mouse.add(tasto_gioca, "pointerdown", avanti);
 
     numero_pagina = 0;
     mostra_pagina();
@@ -76,19 +80,7 @@ function mostra_pagina() {
         tasto_gioca.visibility.hidden = true;
         testo_gioca.visibility.hidden = true;
     }
-    }
-
-    pagine[numero_pagina].visibility.hidden = false;
-
-    if (numero_pagina === pagine.length - 1) {
-        tasto_gioca.visibility.hidden = false;
-        testo_gioca.visibility.hidden = false;
-    } else {
-        tasto_gioca.visibility.hidden = true;
-        testo_gioca.visibility.hidden = true;
-    }
 }
-
 
 function avanti(s) {
     if (numero_pagina < pagine.length - 1) {
@@ -109,7 +101,7 @@ function indietro(s) {
 }
 
 function update(s) {
-   if (numero_pagina < pagine.length - 1 &&
+    if (numero_pagina < pagine.length - 1 &&
         PP.interactive.kb.is_key_just_down(s, PP.key_codes.RIGHT)) {
 
         avanti(s);
